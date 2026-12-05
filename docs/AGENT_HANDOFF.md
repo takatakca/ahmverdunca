@@ -1,8 +1,18 @@
 # AHM Verdun — active agent handoff
 
-**Updated 2026-11-07 (UTC).** Read this file after `AGENTS.md`, then `docs/TASK_QUEUE.md`, top of `WORKLOG.md` and live GitHub state. Do not assume that the last source/doc SHA equals the deployed compiled SHA.
+**Updated 2026-12-05 (UTC).** Read this file after `AGENTS.md`, then `docs/TASK_QUEUE.md`, top of `WORKLOG.md` and live GitHub state. Do not assume that the last source/doc SHA equals the deployed compiled SHA.
 
-## Read first: production moved to a Contabo VPS (Coolify)
+## Current corrective handoff — PR #413
+
+- Source: [implementation b1c1d003](https://github.com/takatakca/ahmverdunca/commit/b1c1d0037acb63bb4cdc12b9bda351d2d7a6b4f0), based on main `54e20cfa`; [PR #413](https://github.com/takatakca/ahmverdunca/pull/413). Restores the broken microsite JSX/references, unique anchors/title/share, patched audited dependencies, and one automatic deployment target. Business content and provider access are unchanged.
+- Local proof: Bun 1.4.2 / Node 22.23.5, all 35 CI shell steps plus Voice verify/release report pass. The new deployment selector passes 28 cases and lint. Voice audit has zero findings; site high/critical audit passes with two lower-severity minimatch findings remaining. GitHub exact-head website CI, Voice CI, Guardian and Louves rendered QA are required before merge; local Docker is unavailable and local Chromium's text rendering is defective even on a minimal page.
+- Actual production read at **2026-12-05 06:32:55 UTC**: DNS A `209.145.49.63`; `/healthz` 200 reports `f9e333dbba1cd503803bf9ab29ddd92a9cdbee4d`; homepage 200/noindex. This supersedes the old unversioned-production observation below. The corrective branch has not been deployed by this handoff.
+- Publication: repository variable `AHMV_PRODUCTION_TARGET` defaults to `coolify`; `mochahost` explicitly selects the legacy automatic writer; an unknown value selects neither. Manual MochaHost rollback and exact-SHA/provider/indexing gates remain. No platform variable or secret was changed; current secret presence was not verified.
+- Next: inspect the four workflows on the latest PR head, coordinate merge, then verify the merged SHA through Coolify and `/healthz`, core routes and noindex. Provider activation remains separate. PRs #401/#403 were merged on November 14; their older draft status below is historical.
+
+## Historical checkpoint — 2026-11-07
+
+The remaining sections retain the November 7 checkpoint. Use the current handoff above for execution.
 
 - `ahmverdun.ca` / `www` resolve to **209.145.49.63** (`vmi3681142.contaboserver.net`, Let's Encrypt cert from 2026-10-26). MochaHost (209.42.24.127) no longer serves the domain. The cutover was done outside this repo; no Coolify config, webhook or deploy key exists in GitHub.
 - The VPS runs a **pre-2026-11-06 build**: `/horaires` shows "mise à jour du 2 octobre 2026" (weeks 4–5), and `/healthz` returns `{"ok":true,"service":"ahmverdun-web","release":"unversioned"}`.

@@ -1,6 +1,21 @@
 # AHM Verdun — deployment
 
-## Hosting reality (verified 2026-11-07 00:53 UTC) — read first
+## Current hosting proof and single-target selection — 2026-12-05
+
+At **06:32:55 UTC**, DNS A for `ahmverdun.ca` returned `209.145.49.63`; `GET /healthz` returned 200 with release `f9e333dbba1cd503803bf9ab29ddd92a9cdbee4d`; the homepage returned 200 with `X-Robots-Tag: noindex, nofollow`. This corroborates the documented Contabo/Coolify cutover and supersedes the old unversioned observation. PR #413 is a source repair, not proof of a new live release.
+
+Both automatic workflows now use the **repository variable** `AHMV_PRODUCTION_TARGET` before accessing deployment credentials:
+
+| Value | Automatic writer after successful main CI |
+| --- | --- |
+| Unset / empty | Coolify only |
+| `coolify` | Coolify only |
+| `mochahost` | Legacy MochaHost only |
+| Any other target | Neither |
+
+The Coolify manual dispatch obeys the same selector. The explicit MochaHost manual rollback workflow remains available with its existing SHA, origin, restart and indexing safeguards. This change does not set platform variables/secrets. Coolify still requires `COOLIFY_DEPLOY_WEBHOOK`, `COOLIFY_API_TOKEN` and an exact `/healthz` source commit; their current platform configuration was not inspected. Reconcile the selected target before publication, then verify the intended merged SHA, core routes and noindex. A skipped workflow is not deployment proof.
+
+## Historical hosting checkpoint (2026-11-07 00:53 UTC)
 
 - `ahmverdun.ca` and `www` resolve to **209.145.49.63** = Contabo VPS `vmi3681142.contaboserver.net` (Coolify, Let's Encrypt cert issued 2026-10-26). **Not** MochaHost (209.42.24.127) and **not** the planned `31.220.96.134`.
 - The VPS serves a build older than 2026-11-06: `/horaires` says "mise à jour du 2 octobre 2026" (weeks 4–5) and `/healthz` reports `release: unversioned` because Coolify builds lack `VITE_AHMV_BUILD_SHA`.
