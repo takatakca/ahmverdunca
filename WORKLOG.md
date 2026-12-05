@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-05 | Taktak Codex | fix/ahmv-build-voice-audit-20261205 → PR pending | active | Repair the microsite JSX merge regression and patch the Voice dependencies reported by Guardian; preserve business content and release gates | Reproduce failures, run site/Voice checks, then coordinated PR review and exact-SHA deployment verification
+
 - 2026-11-07 | claude | fix/dependency-audit-zod4 → main | done in source; awaits owner Coolify secrets | ahmverdun.ca is on Contabo VPS 209.145.49.63 serving a pre-Nov-6 build; add deploy-coolify.yml (webhook + exact-SHA /healthz proof, skips without secrets), /healthz reads Coolify SOURCE_COMMIT (hex only), docs record hosting reality | Owner: Coolify Redeploy main, enable Include Source Commit, add COOLIFY_DEPLOY_WEBHOOK + COOLIFY_API_TOKEN
 
 - 2026-11-06 | claude | fix/dependency-audit-zod4 → main 369da9d | done; main CI #42320332963 + Voice CI green; MochaHost deploy #42320393675 failed health (domain now on Contabo VPS) and rolled back | vite 8.1.6, zod ^4.6.7, in-range follow-redirects/launch-editor, Voice lock | Live only after Coolify redeploy (line above)

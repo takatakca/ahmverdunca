@@ -17,6 +17,7 @@ concurrency:
 jobs:
   deploy:
     if: >
+      vars.AHMV_PRODUCTION_TARGET == 'mochahost' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'main'
 

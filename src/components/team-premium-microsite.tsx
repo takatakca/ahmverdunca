@@ -11,6 +11,7 @@ import {
   LockKeyhole,
   Mail,
   MapPin,
+  MapPinned,
   MessageCircle,
   Newspaper,
   ShieldCheck,
@@ -125,6 +126,7 @@ export function PremiumTeamMicrosite({ site, lang }: {
 }) {
   const { setLang } = useI18n();
   const [crestFailed, setCrestFailed] = useState(false);
+  const accent = site.accent === "louves";
   const isFr = lang === "fr";
   const teamName = site.name[lang];
   const modules = getPublicMicrositeModules(site);
@@ -173,7 +175,8 @@ export function PremiumTeamMicrosite({ site, lang }: {
         </div>
       </header>
 
-        <header className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#10152e] shadow-[0_40px_100px_-60px_rgba(0,0,0,0.9)] md:rounded-[2.5rem]">
+      <div id="contenu-equipe" className="mx-auto max-w-6xl px-3 sm:px-6">
+        <header className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#10152e] text-white shadow-[0_40px_100px_-60px_rgba(0,0,0,0.9)] md:rounded-[2.5rem]">
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             {/* Real public imagery is atmosphere only; never claim these are the M12B roster. */}
             {media && <img src={media.url} alt="" loading="eager" decoding="async" className="size-full object-cover opacity-30" />}
@@ -203,7 +206,7 @@ export function PremiumTeamMicrosite({ site, lang }: {
                 {isFr ? "Votre équipe, votre espace" : "Your team, your space"}
               </p>
               <h1 className="mt-3 max-w-[11ch] font-display text-[clamp(3.6rem,8vw,7.3rem)] font-black uppercase leading-[0.84] tracking-[-0.055em]">
-                {identity(site, lang)}
+                {teamName}
               </h1>
               <p className="mt-4 max-w-[36rem] text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
                 {isFr
@@ -226,7 +229,7 @@ export function PremiumTeamMicrosite({ site, lang }: {
                   ? "Les activités M12B publiées dans l’horaire officiel AHMV sont listées plus bas."
                   : "U12B activities published in the official AHMV schedule are listed below."}
               </p>
-              <TeamPageShare teamSlug={site.slug} teamName={identity(site, lang)} lang={lang} />
+              <TeamPageShare teamSlug={site.slug} teamName={teamName} lang={lang} />
             </div>
 
             <aside className="hidden rounded-[1.5rem] border border-white/20 bg-[#0e1430]/90 p-4 shadow-[0_24px_70px_-45px_rgba(0,0,0,0.8)] backdrop-blur-lg md:block md:p-6" aria-label={isFr ? "État des informations de l’équipe" : "Team information status"}>
@@ -256,19 +259,21 @@ export function PremiumTeamMicrosite({ site, lang }: {
           </div>
         </header>
 
-        <TeamOfficialSchedule site={site} lang={lang} />
+        <div className="mt-6 rounded-[1.75rem] bg-[#10152e] px-5 pb-9 text-white sm:px-9">
+          <TeamOfficialSchedule site={site} lang={lang} />
+        </div>
 
-        <section id="outils-equipe" aria-labelledby="outils-equipe-titre" className="scroll-mt-24 py-9 md:py-14">
+        <section id="acces-equipe" aria-labelledby="acces-equipe-titre" className="scroll-mt-24 py-9 md:py-14">
           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#7de7de]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#138e91]">
                 {isFr ? "Votre accès rapide" : "Your quick access"}
               </p>
-              <h2 id="outils-equipe-titre" className="mt-2 max-w-[18ch] font-display text-3xl font-extrabold uppercase leading-[0.98] sm:text-4xl md:text-5xl">
+              <h2 id="acces-equipe-titre" className="mt-2 max-w-[18ch] font-display text-3xl font-extrabold uppercase leading-[0.98] sm:text-4xl md:text-5xl">
                 {isFr ? "Prêt pour la glace." : "Ready for the ice."}
               </h2>
             </div>
-            <p className="max-w-[29rem] text-sm leading-6 text-white/72">
+            <p className="max-w-[29rem] text-sm leading-6 text-[#55627b]">
               {isFr
                 ? "Deux accès directs pour les familles. Le reste de l’espace grandira avec les informations approuvées."
                 : "Two direct links for families. The rest of this space will grow as information is approved."}
@@ -283,15 +288,12 @@ export function PremiumTeamMicrosite({ site, lang }: {
                   ? <img src={site.logoUrl} onError={() => setCrestFailed(true)} alt={isFr ? "Emblème officiel fourni des Louves M12B" : "Supplied official Louves U12B crest"} className="size-full object-cover" loading="eager" />
                   : <span className="font-display text-2xl font-bold">{site.level}</span>}
               </div>
-              <div className="pb-1">
-                <TeamPageShare teamSlug={site.slug} teamName={teamName} lang={lang} surface="light" />
-              </div>
             </div>
 
             <div className="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-[0.13em] text-[#087e92]">{isFr ? "L’espace de votre équipe" : "Your team hub"}</p>
-                <h1 id="titre-louves" className="mt-1 font-display text-[clamp(2.9rem,9vw,5.6rem)] font-black uppercase leading-[.94] tracking-[-0.035em] text-[#20163d]">{teamName}</h1>
+                <h2 id="titre-louves" className="mt-1 font-display text-[clamp(2.9rem,9vw,5.6rem)] font-black uppercase leading-[.94] tracking-[-0.035em] text-[#20163d]">{teamName}</h2>
                 <p className="mt-2 max-w-xl text-[15px] font-medium leading-6 text-[#4b566c]">
                   {isFr ? "L’essentiel du hockey, visible en un coup d’œil." : "Your hockey essentials, all in one glance."}
                 </p>
