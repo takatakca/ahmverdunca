@@ -1,6 +1,6 @@
 # AHM Verdun — decisions
 
-Updated 2026-10-14. Retain original README/architecture documents. Do not overwrite approvals from external association owners.
+Updated 2026-12-05. Retain original README/architecture documents. Do not overwrite approvals from external association owners.
 
 ## ADR-001: Release authority and runtime proof
 Only GitHub `main` is release authority. Feature branches, legacy website-production branches and Lovable/editor previews are not deployed truth. Immutable release + Passenger restart + compiled SHA on /healthz are required evidence. No destructive force-push.
@@ -16,6 +16,8 @@ Schedules, public team exact IDs, TeamLinkt public widgets, social photos, sourc
 
 ## ADR-005: Visual owner approval is a hard release gate
 Louves visual failure #400 supersedes mere green CI. Draft #401 requires bilingual rendered screenshots at 320/390/768/1440 and explicit owner signoff. Draft schedule #403 likewise remains unmerged pending design/source review.
+
+Historical status clarification, 2026-12-05: #401 and #403 were subsequently merged on November 14. PR #413 repairs the resulting build regression while retaining business content and rendered QA; it does not confer new association/provider/content approvals.
 
 ## ADR-006: Ship incrementally with quality gates
 Continue coding independent features; commit/push to task branches, respect other agents, require CI critical security/build checks and actual production SHA proof before declaring any deployment finished. Never make external provider or billing changes without permissions/credentials.
@@ -39,3 +41,7 @@ Untrusted Family cookies must return no session rather than crash the request. T
 `bun audit --audit-level=high` blocked main CI on vite 8.1.5, follow-redirects, launch-editor and zod 3.25.76 (GHSA-mrhx-c7xc-m3w5). No patched zod 3.x exists, so zod moves to ^4.6.7; the three TAKATAK control-plane schemas use only APIs zod 4 keeps. The audit gate is never disabled to ship.
 
 ahmverdun.ca was cut over to a Contabo VPS running Coolify. Production proof stays the same: `/healthz` must report the exact main SHA. Coolify builds report it from runtime `SOURCE_COMMIT`, accepted only as a 7–40 character hex SHA. The Coolify workflow uses its own concurrency group so it never cancels the MochaHost rollback path.
+
+## ADR-011: One automatic publication target (2026-12-05)
+
+Current DNS and `/healthz` corroborate the documented Coolify cutover. A successful main CI must not start both hosting writers. Repository variable `AHMV_PRODUCTION_TARGET` defaults to `coolify`; only `mochahost` explicitly enables the legacy automatic writer, and an unknown value enables neither. Keep the manual MochaHost rollback, CI/SHA checks, secret references and indexing policy intact. The validator evaluates both actual job conditions across successful/failed/cancelled CI, main/feature branches, target choices and manual Coolify dispatch. No platform setting is changed by the code patch.

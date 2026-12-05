@@ -1,6 +1,13 @@
 # AHM Verdun — PROJECT STATUS
 
-Updated 2026-10-16. Source authority: [takatakca/ahmverdunca](https://github.com/takatakca/ahmverdunca), branch `main`. This is an operational summary, not a claim of 100% feature completion. See `docs/RELEASE_HANDOFF_2026-10-14.md`, `docs/FINAL_RELEASE_STATUS.md` and `WORKLOG.md`.
+Updated 2026-12-05. Source authority: [takatakca/ahmverdunca](https://github.com/takatakca/ahmverdunca), branch `main`. This is an operational summary, not a claim of 100% feature completion. See `docs/AGENT_HANDOFF.md` and `WORKLOG.md` for the current corrective checkpoint; older releases below remain historical.
+
+## Current checkpoint — 2026-12-05
+
+- Main `54e20cfa` contains the November 14 #401/#403 integrations but its microsite merge regression breaks TypeScript. [PR #413](https://github.com/takatakca/ahmverdunca/pull/413), implementation `b1c1d003`, repairs the existing JSX/references and in-page navigation, patches current dependency advisories and prevents two automatic deployment writers.
+- All 37 local CI/Voice commands pass, plus 28 publication-selection cases. Require the four GitHub workflows on the exact final head before merge. No security or visual gate was removed; site audit retains two findings below its high/critical gate.
+- Observed live at 06:32:55 UTC: Contabo/Coolify address `209.145.49.63`, `/healthz` release `f9e333dbba1cd503803bf9ab29ddd92a9cdbee4d`, homepage 200/noindex. Source repair is not a deployed release. Verify the merged SHA and public routes after publication.
+- Old references to unmerged #401/#403 or unversioned production below are historical. External association, content and provider approvals remain distinct from this corrective change.
 
 ## State on 2026-11-06 / 07
 

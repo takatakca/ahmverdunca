@@ -62,4 +62,39 @@ assert.ok(coolify.includes("grep -qi '^x-robots-tag:.*noindex'"));
 assert.match(server, /process\.env\["SOURCE_COMMIT"\]/);
 assert.match(server, /\[0-9a-f\]\{7,40\}/);
 
+// Evaluate the actual job conditions for supported target and CI states.
+// The repository variable selects one automatic writer; unknown targets fail closed.
+type DeploymentContext = {
+  event_name: string;
+  event: { workflow_run: { conclusion: string; head_branch: string } };
+};
+type DeploymentGate = (vars: { AHMV_PRODUCTION_TARGET: string }, github: DeploymentContext) => boolean;
+function deploymentGate(workflow: string): DeploymentGate {
+  const condition = workflow.match(/^ {2}deploy:\s*\n {4}if: >\n([\s\S]*?)\n\s+runs-on:/m)?.[1];
+  assert.ok(condition, "Deployment must have an explicit job gate");
+  return new Function("vars", "github", `return (${condition});`) as DeploymentGate;
+}
+const autoGate = deploymentGate(auto);
+const coolifyGate = deploymentGate(coolify);
+for (const [target, expected] of [
+  ["", [false, true]],
+  ["coolify", [false, true]],
+  ["mochahost", [true, false]],
+  ["unknown", [false, false]],
+] as const) {
+  const vars = { AHMV_PRODUCTION_TARGET: target };
+  for (const conclusion of ["success", "failure", "cancelled"]) {
+    for (const head_branch of ["main", "feature/unreviewed"]) {
+      const github = { event_name: "workflow_run", event: { workflow_run: { conclusion, head_branch } } };
+      const selected = [autoGate(vars, github), coolifyGate(vars, github)];
+      assert.deepEqual(selected, conclusion === "success" && head_branch === "main" ? [...expected] : [false, false]);
+      assert.ok(selected.filter(Boolean).length <= 1, "Two automatic writers must never be enabled together");
+    }
+  }
+  const dispatch = { event_name: "workflow_dispatch", event: { workflow_run: { conclusion: "", head_branch: "" } } };
+  assert.equal(coolifyGate(vars, dispatch), target === "" || target === "coolify");
+}
+// The legacy manual rollback remains explicitly dispatched and retains its own gates.
+assert.match(manual, /on:\s*\n\s*workflow_dispatch:/);
+
 console.log("AHM Verdun deployment concurrency contract passed.");

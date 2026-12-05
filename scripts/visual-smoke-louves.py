@@ -38,11 +38,15 @@ def inspect_page(page, width: int) -> dict:
           const logo = team?.querySelector('img[src="/images/teams/louves-m12b-crest.webp"]');
           const details = team?.querySelector('details');
           const links = [...(team?.querySelectorAll('a[href]') ?? [])].map(a => a.getAttribute('href'));
+          const ids = [...(team?.querySelectorAll('[id]') ?? [])].map(node => node.id);
           const landmarkCount = document.querySelectorAll('main').length;
           return {
             screenWidth: innerWidth,
             scrollWidth: root.scrollWidth,
             heroTitle: team?.querySelector('h1')?.textContent?.trim(),
+            teamHeadingCount: team?.querySelectorAll('h1').length ?? 0,
+            duplicateIds: ids.filter((id, index) => ids.indexOf(id) !== index),
+            brokenFragmentLinks: links.filter(href => href?.startsWith('#') && !document.getElementById(href.slice(1))),
             mainLandmarkCount: landmarkCount,
             h1FontSize: Number.parseFloat(getComputedStyle(team.querySelector('h1')).fontSize),
             hasGeneralFooter: !!document.querySelector('footer.bg-competition'),
@@ -158,6 +162,8 @@ def main() -> int:
                         errors.append(f"{width}px: expected one main landmark, found {facts['mainLandmarkCount']}")
                     if "Louves" not in (facts["heroTitle"] or ""):
                         errors.append(f"{width}px: wrong/missing team heading")
+                    if facts["teamHeadingCount"] != 1 or facts["duplicateIds"] or facts["brokenFragmentLinks"]:
+                        errors.append(f"{width}px: team headings or in-page navigation are ambiguous: headings={facts['teamHeadingCount']}, duplicateIds={facts['duplicateIds']}, brokenLinks={facts['brokenFragmentLinks']}")
                     if not facts["logoLoaded"]:
                         errors.append(f"{width}px: supplied Louves crest did not load")
                     if not facts["navSchedule"] or not facts["navGallery"]:
