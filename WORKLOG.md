@@ -1,6 +1,6 @@
 # Work log
 
-- 2026-12-05 | Taktak Codex | fix/ahmv-build-voice-audit-20261205 → PR #413 | PR #413; 37 local gates pass | Repair Louves merge structure/anchors, patch Voice and site audit findings, select one automatic hosting target; implementation b1c1d003 | Require exact-head CI/Voice/Guardian/rendered QA, coordinated merge, then /healthz proof; live at 06:32 UTC remains f9e333d on Coolify
+- 2026-12-05 | Taktak Codex | fix/ahmv-build-voice-audit-20261205 → PR #413 | PR #413; 37 local gates pass, initial GitHub CI/Voice/Guardian green | Repair Louves merge structure/anchors, patch dependencies, select one automatic hosting target; pin rendered QA to supported Ubuntu 24.04 after ubuntu-latest/Playwright 1.55 install failure | Require all four gates on final head, coordinated merge, then /healthz proof; live at 06:32 UTC remains f9e333d on Coolify
 
 - 2026-11-07 | claude | fix/dependency-audit-zod4 → main | done in source; awaits owner Coolify secrets | ahmverdun.ca is on Contabo VPS 209.145.49.63 serving a pre-Nov-6 build; add deploy-coolify.yml (webhook + exact-SHA /healthz proof, skips without secrets), /healthz reads Coolify SOURCE_COMMIT (hex only), docs record hosting reality | Owner: Coolify Redeploy main, enable Include Source Commit, add COOLIFY_DEPLOY_WEBHOOK + COOLIFY_API_TOKEN
 
