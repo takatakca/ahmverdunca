@@ -282,7 +282,7 @@ export function PremiumTeamMicrosite({ site, lang }: {
           </div>
 
           <div className="relative px-5 pb-6 sm:px-9 sm:pb-8">
-            <div className="-mt-12 flex flex-wrap items-end justify-between gap-3 sm:-mt-16">
+            <div className="flex flex-wrap items-end justify-between gap-3">
               <div className="relative z-10 grid size-24 shrink-0 place-items-center overflow-hidden rounded-full border-[5px] border-white bg-[#e4e5e8] text-[#301657] shadow-[0_9px_30px_-10px_rgba(31,33,88,.35)] sm:size-32">
                 {site.logoUrl && !crestFailed
                   ? <img src={site.logoUrl} onError={() => setCrestFailed(true)} alt={isFr ? "Emblème officiel fourni des Louves M12B" : "Supplied official Louves U12B crest"} className="size-full object-cover" loading="eager" />
