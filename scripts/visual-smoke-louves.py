@@ -40,6 +40,8 @@ def inspect_page(page, width: int) -> dict:
           const links = [...(team?.querySelectorAll('a[href]') ?? [])].map(a => a.getAttribute('href'));
           const ids = [...(team?.querySelectorAll('[id]') ?? [])].map(node => node.id);
           const landmarkCount = document.querySelectorAll('main').length;
+          const quickAccessIntro = team?.querySelector('#acces-equipe > div:first-child')?.getBoundingClientRect();
+          const quickAccessCrest = team?.querySelector('#acces-equipe img')?.parentElement?.getBoundingClientRect();
           return {
             screenWidth: innerWidth,
             scrollWidth: root.scrollWidth,
@@ -56,6 +58,7 @@ def inspect_page(page, width: int) -> dict:
             hasNewsPanel: !!team.querySelector('#vie-equipe'),
             hasTeamGallery: !!team.querySelector('#photos-equipe'),
             logoLoaded: !!logo && logo.complete && logo.naturalWidth > 0,
+            quickAccessCrestGap: quickAccessIntro && quickAccessCrest ? quickAccessCrest.top - quickAccessIntro.bottom : null,
             navSchedule: links.some(h => h?.startsWith('/horaires?team=feminin')),
             navGallery: links.some(h => h === '/galerie/hockey-feminin-2026-2027'),
             detailsInitiallyClosed: !!details && !details.open,
@@ -166,6 +169,8 @@ def main() -> int:
                         errors.append(f"{width}px: team headings or in-page navigation are ambiguous: headings={facts['teamHeadingCount']}, duplicateIds={facts['duplicateIds']}, brokenLinks={facts['brokenFragmentLinks']}")
                     if not facts["logoLoaded"]:
                         errors.append(f"{width}px: supplied Louves crest did not load")
+                    if facts["quickAccessCrestGap"] is None or facts["quickAccessCrestGap"] < -1:
+                        errors.append(f"{width}px: quick-access crest overlaps the introduction or is missing: gap={facts['quickAccessCrestGap']}")
                     if not facts["navSchedule"] or not facts["navGallery"]:
                         errors.append(f"{width}px: public schedule/gallery link missing")
                     if not facts["detailsInitiallyClosed"] or not facts["detailsOpens"]:

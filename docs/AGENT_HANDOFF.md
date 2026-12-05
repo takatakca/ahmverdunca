@@ -4,6 +4,8 @@
 
 ## Current corrective handoff — PR #413
 
+- Follow-up from merged main `64936e16d08740e8cff4693731c9939cfba4b3c3`: branch `fix/ahmv-crest-overlap-20261205` removes only the negative crest margin that covers quick-access copy in the real 390px CI capture. The rendered QA now checks the crest starts below that introduction at all four widths. Require exact-head CI/Voice/Guardian/visual QA and review before merge. This does not constitute acceptance of a redesigned page; production remains a separately verified step.
+
 - Source: [implementation b1c1d003](https://github.com/takatakca/ahmverdunca/commit/b1c1d0037acb63bb4cdc12b9bda351d2d7a6b4f0), based on main `54e20cfa`; [PR #413](https://github.com/takatakca/ahmverdunca/pull/413). Restores the broken microsite JSX/references, unique anchors/title/share, patched audited dependencies, and one automatic deployment target. Business content and provider access are unchanged.
 - Local proof: Bun 1.4.2 / Node 22.23.5, all 35 CI shell steps plus Voice verify/release report pass. The new deployment selector passes 28 cases and lint. Voice audit has zero findings; site high/critical audit passes with two lower-severity minimatch findings remaining. GitHub exact-head website CI, Voice CI, Guardian and Louves rendered QA are required before merge; local Docker is unavailable and local Chromium's text rendering is defective even on a minimal page.
 - Actual production read at **2026-12-05 06:32:55 UTC**: DNS A `209.145.49.63`; `/healthz` 200 reports `f9e333dbba1cd503803bf9ab29ddd92a9cdbee4d`; homepage 200/noindex. This supersedes the old unversioned-production observation below. The corrective branch has not been deployed by this handoff.
