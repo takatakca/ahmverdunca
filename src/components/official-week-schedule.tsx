@@ -298,8 +298,8 @@ export function OfficialWeekSchedule({ initialQuery = "" }: { initialQuery?: str
             </p>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/55">
               {lang === "fr"
-                ? `Ce PDF couvre ${rangeLabel}. Pour l'horaire actuel, utilisez les sources officielles présentées plus haut sur la page. L'archive demeure accessible pour référence.`
-                : `This PDF covers ${rangeLabel}. For the current schedule, use the official sources shown above on this page. The archive remains available for reference.`}
+                ? `Cette archive couvre la période du ${rangeLabel}. Les horaires officiels de l’AHMV sont accessibles au-dessus de l’archive.`
+                : `This archive covers ${rangeLabel}. Use the official AHMV schedules link above the archive for current ice times.`}
             </p>
             <Button type="button" variant="outline" className="mt-4" onClick={() => setShowArchive(true)}>
               {lang === "fr" ? "Voir l'archive" : "View archive"}

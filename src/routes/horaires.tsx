@@ -125,6 +125,15 @@ function SchedulePage() {
                   : (lang === "fr" ? "Horaire de la semaine" : "This week's schedule")}
               </h2>
             </div>
+            <a
+              href={EXTERNAL_LINKS.officialWeeklySchedules}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-navy-deep hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8cebe3]"
+            >
+              {lang === "fr" ? "Ouvrir les horaires officiels de l’AHMV" : "Open AHMV’s official weekly schedules"}
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            </a>
             {scheduleTeam && (
               <a
                 href="/horaires#horaire-publie"

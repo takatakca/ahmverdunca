@@ -2,6 +2,12 @@
 
 **Updated 2026-12-05 (UTC).** Read this file after `AGENTS.md`, then `docs/TASK_QUEUE.md`, top of `WORKLOG.md` and live GitHub state. Do not assume that the last source/doc SHA equals the deployed compiled SHA.
 
+## Vérification du 5 décembre 2026 (Montréal) — Taktak Codex
+
+Le 5 décembre au soir, le domaine public et `main` renvoyaient tous deux `9882bf5c4a4fcae43f234ca097ec7cd740b97ffc` après les fusions #413 et #414. [CI de main](https://github.com/takatakca/ahmverdunca/actions/runs/47491524909). Le [workflow Coolify](https://github.com/takatakca/ahmverdunca/actions/runs/47491585921) a sauté ses étapes de déclenchement et de vérification. Le constat de publication vient de [la réponse du domaine](https://ahmverdun.ca/healthz).
+
+PR #415 corrige la progression négative à la première visite et relie l’horaire M11 et les autres catégories au [bulletin hebdomadaire de l’association](https://ahmverdun.com/pages/horaires-hebdomadaires). L’association y publie les semaines 13 à 17. Les données structurées locales couvrent les semaines 9 à 11. Le test mobile a suivi l’accueil, le lien « Voir mon horaire » et la sélection M11 jusqu’à `?team=m11#horaire-publie`. La preuve finale de la PR se trouve dans son historique et ses vérifications.
+
 ## Current corrective handoff — PR #413
 
 - Follow-up from merged main `64936e16d08740e8cff4693731c9939cfba4b3c3`: branch `fix/ahmv-crest-overlap-20261205` removes only the negative crest margin that covers quick-access copy in the real 390px CI capture. The rendered QA now checks the crest starts below that introduction at all four widths. Require exact-head CI/Voice/Guardian/visual QA and review before merge. This does not constitute acceptance of a redesigned page; production remains a separately verified step.

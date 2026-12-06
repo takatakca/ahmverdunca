@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-05 | Taktak Codex | fix/bornes-progression-accueil → PR #415 | PR ouverte | Progression initiale bornée et accès bilingue au bulletin hebdomadaire officiel avant l’archive. Base vérifiée sur le domaine `9882bf5` ; vérifications et preuve de publication dans la PR #415.
+
 - 2026-12-05 | Taktak Codex | fix/ahmv-crest-overlap-20261205 → PR pending | ready for PR; 37 local gates pass | Remove the inherited negative crest margin that overlaps quick-access copy in the real 390px capture; add geometric regression assertion at all four QA widths | Same exact-head gates and visual review, then coordinated merge/publication proof; base main 64936e16
 
 - 2026-12-05 | Taktak Codex | fix/ahmv-build-voice-audit-20261205 → PR #413 | PR #413; 37 local gates pass, initial GitHub CI/Voice/Guardian green | Repair Louves merge structure/anchors, patch dependencies, select one automatic hosting target; pin rendered QA to supported Ubuntu 24.04 after ubuntu-latest/Playwright 1.55 install failure | Require all four gates on final head, coordinated merge, then /healthz proof; live at 06:32 UTC remains f9e333d on Coolify

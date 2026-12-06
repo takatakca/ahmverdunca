@@ -1,4 +1,5 @@
 import { readBrowserPreference, writeBrowserPreference } from "@/lib/browser-preferences";
+import { launchSplashProgress } from "@/lib/launch-splash-progress";
 import { useEffect, useRef, useState } from "react";
 import { AHMV_LOGO_URL } from "@/components/layout/logo-slot";
 
@@ -37,11 +38,10 @@ export function AppLaunchSplash() {
     const startedAt = performance.now();
 
     const animate = (now: number) => {
-      const elapsed = Math.min(1, (now - startedAt) / duration);
-      const eased = 1 - Math.pow(1 - elapsed, 3);
-      setProgress(Math.min(100, Math.round(eased * 100)));
+      const elapsedMs = now - startedAt;
+      setProgress(launchSplashProgress(elapsedMs, duration));
 
-      if (elapsed < 1) {
+      if (elapsedMs < duration) {
         frameRef.current = window.requestAnimationFrame(animate);
         return;
       }
