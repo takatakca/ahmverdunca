@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { EXTERNAL_LINKS } from "../src/lib/site.ts";
 import { CURRENT_TEAMS } from "../src/data/teams.ts";
 import { teamVisualForCategory } from "../src/data/team-visuals.ts";
 import { teamsForCategory } from "../src/data/team-directory.ts";
@@ -65,4 +66,11 @@ test("existing saved team and external-calendar links are preserved but secondar
   assert.match(page, /publicTeamHubUrl\(entry\)/);
   assert.match(page, /EXTERNAL_LINKS\.officialGirlsSchedule/);
   assert.ok(page.indexOf("<OfficialWeekSchedule") < page.indexOf("<details"));
+});
+
+test("the official weekly bulletin is reachable before the local schedule archive", () => {
+  assert.equal(EXTERNAL_LINKS.officialWeeklySchedules, "https://ahmverdun.com/pages/horaires-hebdomadaires");
+  const bulletinLink = page.indexOf("href={EXTERNAL_LINKS.officialWeeklySchedules}");
+  assert.ok(bulletinLink > page.indexOf('id="horaire-publie"'));
+  assert.ok(bulletinLink < page.indexOf("<OfficialWeekSchedule"));
 });

@@ -38,6 +38,7 @@ export const EXTERNAL_LINKS = {
   verdunM11Registration: "https://tournoihockeyverdun.ca/inscriptions",
   facebook: "https://www.facebook.com/AHMVerdun",
   instagram: "https://www.instagram.com/ahm_verdun/",
+  officialWeeklySchedules: "https://ahmverdun.com/pages/horaires-hebdomadaires",
   officialSimpleLetterSchedule: "https://scoresheets.ca/tournament.php?id=17",
   officialDoubleLetterSchedule: "https://scoresheets.ca/tournament.php?id=15",
   officialGirlsSchedule: "https://page.spordle.com/fr/ligue-quebecoise-de-hockey-feminin/teams/143558?tab=schedule",

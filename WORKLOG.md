@@ -1,6 +1,6 @@
 # Work log
 
-- 2026-12-05 | Taktak Codex | fix/bornes-progression-accueil | active | Corriger la progression négative de l’écran de démarrage observée sur le site public et vérifier les parcours des familles. Base de production confirmée `9882bf5`.
+- 2026-12-05 | Taktak Codex | fix/bornes-progression-accueil → PR #415 | PR ouverte | Progression initiale bornée et accès bilingue au bulletin hebdomadaire officiel avant l’archive. Base vérifiée sur le domaine `9882bf5` ; vérifications et preuve de publication dans la PR #415.
 
 - 2026-12-05 | Taktak Codex | fix/ahmv-crest-overlap-20261205 → PR pending | ready for PR; 37 local gates pass | Remove the inherited negative crest margin that overlaps quick-access copy in the real 390px capture; add geometric regression assertion at all four QA widths | Same exact-head gates and visual review, then coordinated merge/publication proof; base main 64936e16
 
