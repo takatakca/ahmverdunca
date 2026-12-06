@@ -1,5 +1,13 @@
 # AHM Verdun — deployment
 
+## Latest release attempt — 2026-12-06 (Montréal)
+
+- Intended source: `main` SHA `3fe318bfe0c72022c97300cdc29268e31d81a42c` (PR #415).
+- Main CI [#47589993271](https://github.com/takatakca/ahmverdunca/actions/runs/47589993271) passed its complete quality job.
+- Coolify workflow [#47590097041](https://github.com/takatakca/ahmverdunca/actions/runs/47590097041) completed with job success, but its deployment trigger, exact-SHA `/healthz` verification and route/indexing smoke steps were **skipped** after the configuration gate. No deployment is certified by this run.
+- There is no fresh direct HTTP observation proving the current SHA is live. Last recorded independent live response is older and must not be reused as current release proof.
+- Owner action: verify `COOLIFY_DEPLOY_WEBHOOK` and `COOLIFY_API_TOKEN` exist in the protected GitHub production environment (never disclose their values), enable Coolify **Include Source Commit in Build**, trigger deployment for the exact SHA above, then require `/healthz` to return that SHA and verify homepage, `/horaires`, `/equipes`, `/nouvelles`, `/robots.txt`, `/sitemap.xml` and noindex. Do not enable indexing or provider features.
+
 ## Current hosting proof and single-target selection — 2026-12-05
 
 At **06:32:55 UTC**, DNS A for `ahmverdun.ca` returned `209.145.49.63`; `GET /healthz` returned 200 with release `f9e333dbba1cd503803bf9ab29ddd92a9cdbee4d`; the homepage returned 200 with `X-Robots-Tag: noindex, nofollow`. This corroborates the documented Contabo/Coolify cutover and supersedes the old unversioned observation. PR #413 is a source repair, not proof of a new live release.
