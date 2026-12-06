@@ -1,5 +1,19 @@
 # AHM Verdun — active agent handoff
 
+## Latest verified checkpoint — 2026-12-05 (Montréal)
+
+- Repository `main` is now `3fe318bfe0c72022c97300cdc29268e31d81a42c`; PR [#415](https://github.com/takatakca/ahmverdunca/pull/415) merged at this SHA. The latest main CI [#47589993271](https://github.com/takatakca/ahmverdunca/actions/runs/47589993271) succeeded.
+- PR #415 bounds the first-visit progress animation and links the bilingual official weekly schedule ahead of the archive. Its recorded checks verified the five official weekly PDFs (weeks 13–17) and the Spordle registration link.
+- No open PRs or issues were returned by the current GitHub API check before this documentation branch.
+- The latest Coolify workflow [#47590097041](https://github.com/takatakca/ahmverdunca/actions/runs/47590097041) completed with job success, but the actual deployment trigger, `/healthz` SHA verification and core-route verification were all **skipped**. The run was not a deployment.
+- The workflow's configuration gate skips when either `COOLIFY_DEPLOY_WEBHOOK` or `COOLIFY_API_TOKEN` is absent. Since the workflow release SHA matched current `main`, the skip is consistent with missing deployment configuration. Current secret presence was not read or exposed.
+- Independent direct HTTP verification from this session was unavailable; do not claim `ahmverdun.ca` serves `3fe318bfe0c72022c97300cdc29268e31d81a42c`. The last independently recorded production observation in the earlier handoff is stale relative to this merge.
+- Public indexing remains noindex. Provider activation, phone/Voice, Family/Parent Premium, social/Meta, youth-media consent, schedule automation and association launch acceptance remain separate gates.
+
+### Next executable action
+
+Owner must configure the two existing GitHub production secrets `COOLIFY_DEPLOY_WEBHOOK` and `COOLIFY_API_TOKEN`, and enable **Include Source Commit in Build** in the Coolify application. Then run the Coolify deploy for exact `main` SHA `3fe318bfe0c72022c97300cdc29268e31d81a42c`; accept release only when `/healthz` returns that exact SHA and homepage, `/horaires`, `/equipes`, `/nouvelles`, `/robots.txt`, `/sitemap.xml` and noindex policy pass. Do not enable public indexing or provider integrations as part of this deployment.
+
 **Updated 2026-12-05 (UTC).** Read this file after `AGENTS.md`, then `docs/TASK_QUEUE.md`, top of `WORKLOG.md` and live GitHub state. Do not assume that the last source/doc SHA equals the deployed compiled SHA.
 
 ## Vérification du 5 décembre 2026 (Montréal) — Taktak Codex
