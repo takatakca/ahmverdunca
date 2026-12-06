@@ -1,6 +1,8 @@
+- 2026-12-05 | Taktak (continuation) | docs/ahmv-current-release-handoff-20261205 | active | Reconcile handoff with merged PR #415, latest main SHA and skipped Coolify deploy; keep launch gates fail-closed | Open documentation PR after updating handoff/worklog; no provider activation or external sends
+
 # Work log
 
-- 2026-12-05 | Taktak Codex | fix/bornes-progression-accueil → PR #415 | PR ouverte | Progression initiale bornée et accès bilingue au bulletin hebdomadaire officiel avant l’archive. Base vérifiée sur le domaine `9882bf5` ; vérifications et preuve de publication dans la PR #415.
+- 2026-12-05 | Taktak Codex | fix/bornes-progression-accueil → PR #415 | merged as `3fe318b`; CI green; production deploy NOT verified | Bound the first-visit progress animation and linked the bilingual official weekly schedule before the archive; five official weekly PDFs were verified in PR #415. Coolify workflow #47590097041 completed with trigger and live verification skipped; do not claim the merged SHA is live. | Owner: configure `COOLIFY_DEPLOY_WEBHOOK` + `COOLIFY_API_TOKEN` in GitHub production secrets and enable Coolify Include Source Commit in Build; then verify exact `/healthz` SHA and core routes.
 
 - 2026-12-05 | Taktak Codex | fix/ahmv-crest-overlap-20261205 → PR pending | ready for PR; 37 local gates pass | Remove the inherited negative crest margin that overlaps quick-access copy in the real 390px capture; add geometric regression assertion at all four QA widths | Same exact-head gates and visual review, then coordinated merge/publication proof; base main 64936e16
 
