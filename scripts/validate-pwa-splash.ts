@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { launchSplashProgress } from "../src/lib/launch-splash-progress";
 import { INSTALL_DISMISS_TTL_MS } from "../src/lib/pwa-install-policy";
 
 const root = readFileSync("src/routes/__root.tsx", "utf8");
@@ -26,7 +27,15 @@ assert.match(root, /media: "\(display-mode: standalone\)"/);
 assert.match(splash, /display-mode:\s*standalone/);
 assert.match(splash, /navigatorWithStandalone\.standalone === true/);
 assert.match(splash, /AHMV_LOGO_URL/);
-assert.match(splash, /Math\.min\(100/);
+assert.match(splash, /setProgress\(launchSplashProgress\(elapsedMs, duration\)\)/);
+for (const duration of [250, 950, 1450]) {
+  // A frame timestamp can precede performance.now() sampled during setup.
+  assert.equal(launchSplashProgress(-duration, duration), 0);
+  assert.equal(launchSplashProgress(0, duration), 0);
+  assert.equal(launchSplashProgress(duration / 2, duration), 88);
+  assert.equal(launchSplashProgress(duration, duration), 100);
+  assert.equal(launchSplashProgress(2 * duration, duration), 100);
+}
 assert.match(splash, /role="progressbar"/);
 assert.match(splash, /Là où les jeunes grandissent, patinent et croient en leurs rêves\./);
 assert.match(splash, /sessionStorage/);
