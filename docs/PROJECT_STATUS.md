@@ -1,53 +1,57 @@
 # AHM Verdun — PROJECT STATUS
 
-Updated 2026-12-05. Source authority: [takatakca/ahmverdunca](https://github.com/takatakca/ahmverdunca), branch `main`. This is an operational summary, not a claim of 100% feature completion. See `docs/AGENT_HANDOFF.md` and `WORKLOG.md` for the current corrective checkpoint; older releases below remain historical.
+Updated 2026-12-05 (Montréal). Source authority: [takatakca/ahmverdunca](https://github.com/takatakca/ahmverdunca), branch `main`. This is an operational summary, not a claim of 100% feature completion. See `docs/AGENT_HANDOFF.md`, `docs/DEPLOYMENT.md` and `WORKLOG.md`; historical releases below remain historical.
 
-## Current checkpoint — 2026-12-05
+## Current verified checkpoint — 2026-12-05 (Montréal)
 
-- Main `54e20cfa` contains the November 14 #401/#403 integrations but its microsite merge regression breaks TypeScript. [PR #413](https://github.com/takatakca/ahmverdunca/pull/413), implementation `b1c1d003`, repairs the existing JSX/references and in-page navigation, patches current dependency advisories and prevents two automatic deployment writers.
-- All 37 local CI/Voice commands pass, plus 28 publication-selection cases. Require the four GitHub workflows on the exact final head before merge. No security or visual gate was removed; site audit retains two findings below its high/critical gate.
-- Observed live at 06:32:55 UTC: Contabo/Coolify address `209.145.49.63`, `/healthz` release `f9e333dbba1cd503803bf9ab29ddd92a9cdbee4d`, homepage 200/noindex. Source repair is not a deployed release. Verify the merged SHA and public routes after publication.
-- Old references to unmerged #401/#403 or unversioned production below are historical. External association, content and provider approvals remain distinct from this corrective change.
+- `main` is `3fe318bfe0c72022c97300cdc29268e31d81a42c`; PR [#415](https://github.com/takatakca/ahmverdunca/pull/415) merged at this exact SHA.
+- Main CI [#47589993271](https://github.com/takatakca/ahmverdunca/actions/runs/47589993271) completed successfully. Its single quality job completed all 38 substantive checks, including dependency audit, type check, phone/SMS and TAKATAK boundary tests, schedule normalization, SEO/runtime/mobile/media checks, lint, Voice verification, build and release-artifact validation.
+- Coolify workflow [#47590097041](https://github.com/takatakca/ahmverdunca/actions/runs/47590097041) completed with job conclusion `success`, but `Trigger Coolify deployment`, `Verify live release on /healthz` and `Verify core public routes and indexing policy` were all **skipped**. This is not a deployment.
+- No direct live HTTP verification of `ahmverdun.ca` was obtained for SHA `3fe318bfe0c72022c97300cdc29268e31d81a42c`. Do not claim that this SHA is live. The last separately recorded production observation (`f9e333dbba1cd503803bf9ab29ddd92a9cdbee4d` at 2026-12-05 06:32:55 UTC) predates PR #413/#414/#415 and is stale.
+- PR [#416](https://github.com/takatakca/ahmverdunca/pull/416) is the current open documentation handoff branch. At the checkpoint before its creation, GitHub returned no open issues; #416 is the only open PR now.
+- Public indexing remains disabled/noindex. Do not activate providers, send messages, change DNS, deploy manually, or enable paid services as part of this documentation follow-up.
 
-## State on 2026-11-06 / 07
+## Current owner / access blockers
 
-- `main` carries the weeks 9–11 schedule (Nov 2–22, official AHMV PDFs) and Louves A / Louves B as two teams (801b2f9), the dependency-audit fix (369da9d) and the Coolify deploy path. Main CI green.
-- **Not live yet:** ahmverdun.ca is on the Contabo/Coolify VPS, which still serves a pre-Nov-6 build. A Coolify redeploy of `main` is required; see `docs/DEPLOYMENT.md` "Hosting reality".
+- **Coolify publication:** owner must verify the existing GitHub production secrets `COOLIFY_DEPLOY_WEBHOOK` and `COOLIFY_API_TOKEN`, enable Coolify **Include Source Commit in Build**, then trigger a deployment of the exact main SHA. Accept only exact `/healthz` SHA plus core routes and noindex verification. Secret values must never be read into chat or committed.
+- **Google Drive:** the Google Drive connector is disabled by administration and cannot be connected in this session. Project Drive documents were therefore not inspected; no claim is made that they were reviewed.
+- **Database policy:** the repository currently contains Supabase client/server integrations, migrations and Supabase-specific runtime configuration. No MongoDB application usage was found in the code search (the lockfile has an optional peer-dependency mention only). The new operating constraint is PostgreSQL hosted on Coolify only. This is an architecture/hosting mismatch with existing Supabase integrations; do not silently migrate, drop, or redirect live data. A reviewed migration inventory, target PostgreSQL access, backup/restore plan and acceptance test are required before changing persistence. No DB migration or external connection was attempted.
+- **Louves visual gate:** issue #400 remains a release/design blocker despite its closed administrative state and despite merged #401/#414 history. Do not add minor Louves features or merge/deploy a replacement UI without Matt's explicit visual signoff on real FR/EN captures at 320/390/768/1440 px.
+
+## Current implementation and release distinctions
+
+- PR #415 fixed first-render progress bounds and made the bilingual official weekly schedule accessible before the archive. Its PR notes verify the five official weekly PDFs (weeks 13–17) and the AHMV Spordle registration destination.
+- Source merged, CI green, deployment triggered, live SHA verified and provider activated are separate states. Current main is source-complete for the #415 change and CI-green; its Coolify deployment is **not verified live**.
+- PR #416 is documentation-only and must remain unmerged until its contents and exact-head checks are reviewed. No production action is part of it.
+
+## Historical checkpoint — 2026-11-06 / 07
+
+- `main` carries the weeks 9–11 schedule (Nov 2–22, official AHMV PDFs) and Louves A / Louves B as two teams (801b2f9), the dependency-audit fix (369da9d) and the Coolify deploy path.
+- At that time ahmverdun.ca was on the Contabo/Coolify VPS, with a redeploy required; see `docs/DEPLOYMENT.md`.
 
 ## Previously certified production release (2026-10-16, MochaHost)
 
-- PR [#411](https://github.com/takatakca/ahmverdunca/pull/411) merged into `main` at `039111a8c723ffbfbf85f8a364f3132a2be0d447`. Branch [CI #38950318005](https://github.com/takatakca/ahmverdunca/actions/runs/38950318005), main [CI #38950476979](https://github.com/takatakca/ahmverdunca/actions/runs/38950476979), and automatic [production #38950582023](https://github.com/takatakca/ahmverdunca/actions/runs/38950582023) all **succeeded**.
-- Runner production `GET /healthz` returned `{"ok":true,"service":"ahmverdun-web","release":"039111a8c723ffbfbf85f8a364f3132a2be0d447"}`; homepage remained **noindex**, public routes, compiled CSS/JS, search noindex, robots and sitemap passed. This is production deployment proof, not approval of pending providers.
-- Critical XSS advisory GHSA-qx66-fv34-fjm8 remediated by pinning audited `@tanstack/react-start@1.168.60`, `@tanstack/start-server-core@1.169.39` and compatible React Router/Router Core. Bun dependency audit reports **0 vulnerabilities**; protected CI and production artifact build succeeded. One-time lock refresh workflow was deleted after use.
-- AHMV Family auth now rejects malformed/oversized cookie input without exceptions and limits TAKATAK login exchange to 5 seconds; provider failures return no-store/noindex 503 with **no session cookie**.
-- **Open external gates unchanged**: Louves design issue #400/PR #401 and schedule PR #403 require owner acceptance; TAKATAK entitlements, official schedule sources, Twilio carrier, Supabase permissions and youth/social media still need verified approvals.
+- PR [#411](https://github.com/takatakca/ahmverdunca/pull/411) merged into `main` at `039111a8c723ffbfbf85f8a364f3132a2be0d447`. Branch [CI #38950318005](https://github.com/takatakca/ahmverdunca/actions/runs/38950318005), main [CI #38950476979](https://github.com/takatakca/ahmverdunca/actions/runs/38950476979), and automatic [production #38950582023](https://github.com/takatakca/ahmverdunca/actions/runs/38950582023) all succeeded.
+- Runner production `GET /healthz` returned the exact release SHA; homepage remained noindex and public routes, compiled assets, search noindex, robots and sitemap passed.
+- Critical XSS advisory GHSA-qx66-fv34-fjm8 was remediated; Bun dependency audit reported zero vulnerabilities on that release.
+- This historical proof is not proof of the current Coolify release.
 
 ## Historical verified releases (2026-10-14)
 
-- **Current certified production application:** `de96f2e65d403b398209f5ba5042ee0ca7a61903`, merged PR [#410](https://github.com/takatakca/ahmverdunca/pull/410). Main [CI #38623287164](https://github.com/takatakca/ahmverdunca/actions/runs/38623287164) and [production #38623392436](https://github.com/takatakca/ahmverdunca/actions/runs/38623392436) succeeded. Runner HTTP `/healthz` reported exact compiled SHA; homepage `noindex`, routes, CSS/JS and search `noindex` passed. Curl WAF 403 body handling corrected with controlled CI integration test.
-- **Previous release:** `08fcd8042e1de55f978deb49914bab70cdfa89bf`, PR [#409](https://github.com/takatakca/ahmverdunca/pull/409); [main CI #38622825907](https://github.com/takatakca/ahmverdunca/actions/runs/38622825907) and [production #38622947479](https://github.com/takatakca/ahmverdunca/actions/runs/38622947479) succeeded. Manual deploy defaults public indexing off, pins `https://ahmverdun.ca`, verifies Passenger restart config before upload and checks the true `/recherche` noindex contract.
-- Source-only documentation commits may advance `main` after these releases; do **not** mistake the latest Markdown SHA for the compiled runtime release.
-- Owner-gated draft PRs #401 (Louves, issue #400) and #403 (schedule carousel) remain **unmerged**. No public youth/social/Telecom/TAKATAK entitlement integrations were activated by these releases.
-
-## Historical verified checkpoints
-- Main before this corrective branch: `0decde9cd304273669f992ea6923edda5caf7432` (docs-only last merge).
-- Previous certified **compiled application** release before this work: `ed18150e284bc9ba67cd86dcf00dbc2e90c19097`. CI [#38609679980](https://github.com/takatakca/ahmverdunca/actions/runs/38609679980), production [#38609816080](https://github.com/takatakca/ahmverdunca/actions/runs/38609816080), both succeeded. Production workflow certified compiled /healthz identity, Passenger restart, homepage, routes, robots/sitemap. Independent web retrieval was unavailable.
-- PRs #404 (menu accessibility), #405 (mobile Assistant dock), #406 (nudge overlap) have green production releases. Former conflicting #391 closed as superseded.
-- Draft PRs #401 (Louves M12B) and #403 (schedule carousel) have CI/visual tests but are **not approved or deployed**; #400 explicitly requires Louves design signoff.
-
-## October 14 production correction completed
-
-- PR [#408](https://github.com/takatakca/ahmverdunca/pull/408) merged to `main`, compiled SHA `c614dc9be786ce04710d2e9463c9c576f85369ce`.
-- Main CI [#38613657967](https://github.com/takatakca/ahmverdunca/actions/runs/38613657967) **success**; auto production [#38614134421](https://github.com/takatakca/ahmverdunca/actions/runs/38614134421) **success**.
-- Production GitHub-runner HTTP evidence at 2026-10-14 18:22:56 UTC: `GET /healthz` returned `{"ok":true,"service":"ahmverdun-web","release":"c614dc9be786ce04710d2e9463c9c576f85369ce"}`; homepage check confirmed `Public indexing is disabled and homepage is correctly noindex.`
-- This proves runtime / public indexing state, **not** external Phone/Voice/Parent Premium/social provider acceptance.
+- PR [#410](https://github.com/takatakca/ahmverdunca/pull/410), compiled SHA `de96f2e65d403b398209f5ba5042ee0ca7a61903`; main CI [#38623287164](https://github.com/takatakca/ahmverdunca/actions/runs/38623287164) and production [#38623392436](https://github.com/takatakca/ahmverdunca/actions/runs/38623392436) succeeded.
+- PR [#409](https://github.com/takatakca/ahmverdunca/pull/409), SHA `08fcd8042e1de55f978deb49914bab70cdfa89bf); main CI [#38622825907](https://github.com/takatakca/ahmverdunca/actions/runs/38622825907) and production [#38622947479](https://github.com/takatakca/ahmverdunca/actions/runs/38622947479) succeeded.
+- PR [#408](https://github.com/takatakca/ahmverdunca/pull/408), SHA `c614dc9be786ce04710d2e9463c9c576f85369ce); main CI [#38613657967](https://github.com/takatakca/ahmverdunca/actions/runs/38613657967) and production [#38614134421](https://github.com/takatakca/ahmverdunca/actions/runs/38614134421) succeeded.
 
 ## Open completion gates
-- Public SEO indexing remains disabled; association release/privacy/legal acceptance is still outstanding. Both automatic and manual release defaults are protected by explicit opt-in.
-- Source-verified continuous schedule; association approval of youth media, contact and legal policy.
-- TeamLinkt public widgets, OAuth/syndication/Meta permissions and moderators.
-- TAKATAK Auth/billing/entitlement provider, live Parent Premium acceptance (#120).
-- Twilio/NumberBarn ownership, migration/RLS, SMS/Voice credentials, real calls (#127).
-- Live ADS inventory, separate backend staging migration-history certification.
 
-AHMV is an independent product. Shared TAKATAK identity and entitlements operate server-side; no master dashboard embedded into association website. For the next actionable task, use `docs/TASK_QUEUE.md`.
+- Public SEO indexing remains disabled until association release/privacy/legal acceptance.
+- Source-verified continuous schedule and association approval of youth media, contact and legal policy.
+- TeamLinkt public widgets, OAuth/syndication/Meta permissions and moderators.
+- TAKATAK Auth/billing/entitlement provider and live Parent Premium acceptance (historical issue #120).
+- Twilio/NumberBarn ownership, database migration/RLS, SMS/Voice credentials and real calls (historical issue #127).
+- PostgreSQL-on-Coolify migration planning for the existing Supabase persistence (no migration attempted).
+- Live ADS inventory and separate backend staging migration-history certification.
+
+AHMV is an independent product. Shared TAKATAK identity and entitlements operate server-side; no master dashboard is embedded in the association website. Never conflate source, CI, production and provider states.
+
+**Signé : Taktak — continuation du projet, 2026-12-05 (Montréal).**
