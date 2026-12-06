@@ -1,20 +1,30 @@
 # AHM Verdun — active agent handoff
 
-## Latest verified checkpoint — 2026-12-05 (Montréal)
+## Latest verified checkpoint — 2026-12-06 (Montréal)
 
-- Repository `main` is now `3fe318bfe0c72022c97300cdc29268e31d81a42c`; PR [#415](https://github.com/takatakca/ahmverdunca/pull/415) merged at this SHA. The latest main CI [#47589993271](https://github.com/takatakca/ahmverdunca/actions/runs/47589993271) succeeded.
-- PR #415 bounds the first-visit progress animation and links the bilingual official weekly schedule ahead of the archive. Its recorded checks verified the five official weekly PDFs (weeks 13–17) and the Spordle registration link.
-- No open PRs or issues were returned by the current GitHub API check before this documentation branch.
-- The latest Coolify workflow [#47590097041](https://github.com/takatakca/ahmverdunca/actions/runs/47590097041) completed with job success, but the actual deployment trigger, `/healthz` SHA verification and core-route verification were all **skipped**. The run was not a deployment.
-- The workflow's configuration gate skips when either `COOLIFY_DEPLOY_WEBHOOK` or `COOLIFY_API_TOKEN` is absent. Since the workflow release SHA matched current `main`, the skip is consistent with missing deployment configuration. Current secret presence was not read or exposed.
-- Independent direct HTTP verification from this session was unavailable; do not claim `ahmverdun.ca` serves `3fe318bfe0c72022c97300cdc29268e31d81a42c`. The last independently recorded production observation in the earlier handoff is stale relative to this merge.
-- Public indexing remains noindex. Provider activation, phone/Voice, Family/Parent Premium, social/Meta, youth-media consent, schedule automation and association launch acceptance remain separate gates.
+- Repository `main` is `3fe318bfe0c72022c97300cdc29268e31d81a42c`; PR [#415](https://github.com/takatakca/ahmverdunca/pull/415) merged at this exact SHA.
+- Main CI [#47589993271](https://github.com/takatakca/ahmverdunca/actions/runs/47589993271) completed successfully. Its single quality job passed all 38 substantive steps: dependency audit, type check, phone/SMS, TAKATAK backend/boundary/migrations, team feed/games, schedule normalization, assistant, monetization/Parent Premium, data/SEO/runtime/mobile/PWA/Supabase/media/canonical/external links, lint, deployment safeguards, Voice verification, build and release-artifact validation.
+- Coolify workflow [#47590097041](https://github.com/takatakca/ahmverdunca/actions/runs/47590097041) has job conclusion `success`, but its configuration check led to **skipped** steps for deployment trigger, live `/healthz` verification and core-route/indexing verification. It is not a deployment.
+- No direct live HTTP check verified `ahmverdun.ca` against SHA `3fe318bfe0c72022c97300cdc29268e31d81a42c`. The last separately recorded production observation (`f9e333dbba1cd503803bf9ab29ddd92a9cdbee4d` at 2026-12-05 06:32:55 UTC) predates #413/#414/#415 and is stale. Do not state the current main SHA is live.
+- PR [#416](https://github.com/takatakca/ahmverdunca/pull/416) is the only open PR; GitHub returned no open issues in the latest scoped query. #416 is a documentation-only handoff and remains unmerged.
+- Public indexing remains noindex. Provider activation, public sends, association publication, and production actions remain gated separately.
 
-### Next executable action
+## Blockers and constraints recorded
 
-Owner must configure the two existing GitHub production secrets `COOLIFY_DEPLOY_WEBHOOK` and `COOLIFY_API_TOKEN`, and enable **Include Source Commit in Build** in the Coolify application. Then run the Coolify deploy for exact `main` SHA `3fe318bfe0c72022c97300cdc29268e31d81a42c`; accept release only when `/healthz` returns that exact SHA and homepage, `/horaires`, `/equipes`, `/nouvelles`, `/robots.txt`, `/sitemap.xml` and noindex policy pass. Do not enable public indexing or provider integrations as part of this deployment.
+- **Coolify publication:** owner must verify the existing GitHub production secrets `COOLIFY_DEPLOY_WEBHOOK` and `COOLIFY_API_TOKEN`, enable Coolify **Include Source Commit in Build**, then trigger deployment of exact main SHA. Accept only exact `/healthz` SHA plus core routes and noindex verification. Never read secret values into chat or commit them.
+- **Google Drive:** connector discovery reports Google Drive as disabled by administration and unavailable to connect. Project Drive documents were not inspected; do not claim otherwise.
+- **Database hosting:** repository currently includes Supabase/PostgreSQL-specific client/server integrations and migrations. Code search for MongoDB application usage returned no code hits; the lockfile contains only an optional peer-dependency mention. New owner constraint is PostgreSQL on Coolify only. Treat current Supabase persistence as a hosting/architecture mismatch requiring an approved migration inventory, target PostgreSQL access, backup/restore plan and acceptance tests. No database connection, migration, or destructive change was attempted.
+- **Louves visual gate:** issue #400 remains a design/release blocker despite administrative closure and merged historical PRs. No new Louves work or release without Matt's explicit review of real FR/EN captures at 320/390/768/1440 px.
+- **No external action:** no purchases, external messages, provider activation, public indexing, or data sends were performed.
 
-**Updated 2026-12-05 (UTC).** Read this file after `AGENTS.md`, then `docs/TASK_QUEUE.md`, top of `WORKLOG.md` and live GitHub state. Do not assume that the last source/doc SHA equals the deployed compiled SHA.
+## Next executable actions
+
+1. Owner resolves the Coolify secret/configuration gate and triggers exact SHA `3fe318bfe0c72022c97300cdc29268e31d81a42c`; verify `/healthz`, homepage, `/horaires`, `/equipes`, `/nouvelles`, `/robots.txt`, `/sitemap.xml`, and noindex.
+2. Obtain Drive access or provide the relevant project documents; then reconcile any decisions that materially alter the repository.
+3. Prepare a PostgreSQL-on-Coolify migration plan only after target access and owner-approved downtime/backup/restore criteria; do not use MongoDB.
+4. Keep #400 visual signoff and all provider/association approvals as hard gates.
+
+**Updated 2026-12-06 (Montréal).** Read this file after `AGENTS.md`, then `docs/TASK_QUEUE.md`, top of `WORKLOG.md` and live GitHub state. Source, CI, deployment and provider activation are distinct states.
 
 ## Vérification du 5 décembre 2026 (Montréal) — Taktak Codex
 
