@@ -1,13 +1,13 @@
 # AHM Verdun — PROJECT STATUS
 
-Updated 2026-12-05 (Montréal). Source authority: [takatakca/ahmverdunca](https://github.com/takatakca/ahmverdunca), branch `main`. This is an operational summary, not a claim of 100% feature completion. See `docs/AGENT_HANDOFF.md`, `docs/DEPLOYMENT.md` and `WORKLOG.md`; historical releases below remain historical.
+Updated 2026-12-06 (Montréal). Source authority: [takatakca/ahmverdunca](https://github.com/takatakca/ahmverdunca), branch `main`. This is an operational summary, not a claim of 100% feature completion. See `docs/AGENT_HANDOFF.md`, `docs/DEPLOYMENT.md` and `WORKLOG.md`; historical releases below remain historical.
 
-## Current verified checkpoint — 2026-12-05 (Montréal)
+## Current verified checkpoint — 2026-12-06 (Montréal)
 
 - `main` is `3fe318bfe0c72022c97300cdc29268e31d81a42c`; PR [#415](https://github.com/takatakca/ahmverdunca/pull/415) merged at this exact SHA.
 - Main CI [#47589993271](https://github.com/takatakca/ahmverdunca/actions/runs/47589993271) completed successfully. Its single quality job completed all 38 substantive checks, including dependency audit, type check, phone/SMS and TAKATAK boundary tests, schedule normalization, SEO/runtime/mobile/media checks, lint, Voice verification, build and release-artifact validation.
 - Coolify workflow [#47590097041](https://github.com/takatakca/ahmverdunca/actions/runs/47590097041) completed with job conclusion `success`, but `Trigger Coolify deployment`, `Verify live release on /healthz` and `Verify core public routes and indexing policy` were all **skipped**. This is not a deployment.
-- No direct live HTTP verification of `ahmverdun.ca` was obtained for SHA `3fe318bfe0c72022c97300cdc29268e31d81a42c`. Do not claim that this SHA is live. The last separately recorded production observation (`f9e333dbba1cd503803bf9ab29ddd92a9cdbee4d` at 2026-12-05 06:32:55 UTC) predates PR #413/#414/#415 and is stale.
+- No direct live HTTP verification of `ahmverdun.ca` was obtained for SHA `3fe318bfe0c72022c97300cdc29268e31d81a42c`. Do not claim that this SHA is live. The last separately recorded production observation (`f9e333dbba1cd503803bf9ab29ddd92a9cdbee4d` at 2026-12-06 06:32:55 UTC) predates PR #413/#414/#415 and is stale.
 - PR [#416](https://github.com/takatakca/ahmverdunca/pull/416) is the current open documentation handoff branch. At the checkpoint before its creation, GitHub returned no open issues; #416 is the only open PR now.
 - Public indexing remains disabled/noindex. Do not activate providers, send messages, change DNS, deploy manually, or enable paid services as part of this documentation follow-up.
 
@@ -54,4 +54,4 @@ Updated 2026-12-05 (Montréal). Source authority: [takatakca/ahmverdunca](https:
 
 AHMV is an independent product. Shared TAKATAK identity and entitlements operate server-side; no master dashboard is embedded in the association website. Never conflate source, CI, production and provider states.
 
-**Signé : Taktak — continuation du projet, 2026-12-05 (Montréal).**
+**Signé : Taktak — continuation du projet, 2026-12-06 (Montréal).**
