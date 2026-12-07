@@ -1,3 +1,5 @@
+- 2026-12-07 | Taktak | docs/taktak-live-check-20261207 | blocked: LIVE non certifié | Contrôle public effectué avant 12:57:19 EST: accueil HTML indexé le mois dernier, HTTP actuel non fourni; /healthz: Internal Error — URL not accessible via this tool; aucun corps serveur ni SHA, aucune preuve de panne. Main vérifié f4b04799ecd4e5fc8d832dbc24db7703320d7cc6, PR #416 fusionnée, CI #47601075603 verte et 0 PR ouverte au contrôle précédent. Drive migration relu. Benchmark TeamLinkt antérieur: horaires synchronisés, alertes, RSVP, ICS, messagerie; prioriser fraîcheur officielle et accès privé, conserver Spordle. | Matt: configurer COOLIFY_DEPLOY_WEBHOOK et COOLIFY_API_TOKEN, activer Include Source Commit in Build, redéployer main et vérifier SHA exact /healthz; aucun déploiement, DNS, secret, achat ni courriel par agent. — Taktak
+
 - 2026-12-05 | Taktak (continuation) | docs/ahmv-current-release-handoff-20261205 | active | Reconcile handoff with merged PR #415, latest main SHA and skipped Coolify deploy; keep launch gates fail-closed | Open documentation PR after updating handoff/worklog; no provider activation or external sends
 
 # Work log
