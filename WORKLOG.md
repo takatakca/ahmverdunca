@@ -1,3 +1,5 @@
+- 2026-12-09 | Taktak | docs/ahmv-live-verification-20261209 | active | Recheck merged #416, live SHA and deployment gates | Record evidence and preserve approval gates
+
 - 2026-12-05 | Taktak (continuation) | docs/ahmv-current-release-handoff-20261205 | active | Reconcile handoff with merged PR #415, latest main SHA and skipped Coolify deploy; keep launch gates fail-closed | Open documentation PR after updating handoff/worklog; no provider activation or external sends
 
 # Work log
