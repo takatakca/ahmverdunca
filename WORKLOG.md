@@ -1,3 +1,5 @@
+- 2026-12-10 | Taktak | `docs/ahmv-verification-20261210` | active | Production /healthz reports main f4b04799. Verify public routes, indexing, build and provider acceptance records. | Record evidence in GitHub and Drive.
+
 - 2026-12-05 | Taktak (continuation) | docs/ahmv-current-release-handoff-20261205 | active | Reconcile handoff with merged PR #415, latest main SHA and skipped Coolify deploy; keep launch gates fail-closed | Open documentation PR after updating handoff/worklog; no provider activation or external sends
 
 # Work log
