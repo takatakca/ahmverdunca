@@ -1,5 +1,9 @@
 # AHM Verdun — PROJECT STATUS
 
+## 2026-12-10
+
+The production domain reported the full SHA of main after PR #416. The core routes and noindex policy passed direct checks. The [HTTP verification record](DEPLOYMENT.md#public-release-observed-on-2026-12-10) lists the observations. The public phone endpoint reported disabled. The outstanding provider and association acceptance items are recorded in the [current handoff](AGENT_HANDOFF.md).
+
 Updated 2026-12-05. Source authority: [takatakca/ahmverdunca](https://github.com/takatakca/ahmverdunca), branch `main`. This is an operational summary, not a claim of 100% feature completion. See `docs/AGENT_HANDOFF.md` and `WORKLOG.md` for the current corrective checkpoint; older releases below remain historical.
 
 ## Current checkpoint — 2026-12-05

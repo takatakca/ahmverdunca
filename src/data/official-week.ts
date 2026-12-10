@@ -15,7 +15,7 @@ export interface OfficialWeekActivity {
  * AHMV weekly PDFs, newest first. `publishedAt` is the America/Toronto date of
  * the file's upload on ahmverdun.com (HTTP Last-Modified).
  */
-export const WEEKLY_SCHEDULE_DOCUMENTS = [
+export const INTEGRATED_SCHEDULE_DOCUMENTS = [
   {
     week: 11,
     start: "2026-11-16",
@@ -43,6 +43,46 @@ export const WEEKLY_SCHEDULE_DOCUMENTS = [
     sourceUrl: "https://ahmverdun.com/storage/pages/files/8e29Taya0lqRoqJzfxIj6jv2DmNh3P8mL2En9aAn.pdf",
     fileSize: "142.64 KB",
   },
+] as const;
+
+export const WEEKLY_SCHEDULE_DOCUMENTS = [
+  {
+    week: 17,
+    start: "2026-12-28",
+    end: "2027-01-03",
+    publishedAt: "2026-12-02",
+    title: "Horaire AHMV 2026-27 — Semaine 17",
+    sourceUrl: "https://ahmverdun.com/storage/pages/files/mszme79bUckFtnCi4sbmLX19HyttQN3Z28O84RaD.pdf",
+    fileSize: "71.54 KB",
+  },
+  {
+    week: 16,
+    start: "2026-12-21",
+    end: "2026-12-27",
+    publishedAt: "2026-12-02",
+    title: "Horaire AHMV 2026-27 — Semaine 16",
+    sourceUrl: "https://ahmverdun.com/storage/pages/files/3UrPTTOM5BK2cVR9k6ubxyRMfHdLSIdSW7LZ9IEH.pdf",
+    fileSize: "116.81 KB",
+  },
+  {
+    week: 15,
+    start: "2026-12-14",
+    end: "2026-12-20",
+    publishedAt: "2026-12-06",
+    title: "Horaire AHMV 2026-27 — Semaine 15",
+    sourceUrl: "https://ahmverdun.com/storage/pages/files/cGcDWJaxqQ3g5DG7W2xOhdcXzpSE2vLgh3VVYddr.pdf",
+    fileSize: "131.56 KB",
+  },
+  {
+    week: 14,
+    start: "2026-12-07",
+    end: "2026-12-13",
+    publishedAt: "2026-12-09",
+    title: "Horaire AHMV 2026-27 — Semaine 14",
+    sourceUrl: "https://ahmverdun.com/storage/pages/files/sjrRWLKwRwnZYSXLof35wszaQqDlEAfgkvFfFV1Z.pdf",
+    fileSize: "134.02 KB",
+  },
+  ...INTEGRATED_SCHEDULE_DOCUMENTS,
   {
     week: 5,
     start: "2026-10-05",
@@ -65,9 +105,6 @@ export const WEEKLY_SCHEDULE_DOCUMENTS = [
 
 export type WeeklyScheduleDocument = (typeof WEEKLY_SCHEDULE_DOCUMENTS)[number];
 
-/** Weeks whose activities are transcribed below (contiguous, newest first). */
-export const INTEGRATED_SCHEDULE_DOCUMENTS: readonly WeeklyScheduleDocument[] = WEEKLY_SCHEDULE_DOCUMENTS.slice(0, 3);
-
 export const LEGACY_SCHEDULE_DOCUMENTS = [
   {
     title: "20 AVRIL AU 26 AVRIL.xlsx",
@@ -79,7 +116,7 @@ export const LEGACY_SCHEDULE_DOCUMENTS = [
 
 /**
  * The integrated period: from the oldest to the newest transcribed week. The
- * publication date and source are those of the newest published PDF.
+ * publication date and source are those of the newest transcribed PDF.
  */
 export const OFFICIAL_WEEK_META = {
   start: "2026-11-02",
@@ -90,11 +127,16 @@ export const OFFICIAL_WEEK_META = {
   sourceKind: "AHMV weekly PDF",
 } as const;
 
-export const LATEST_PUBLISHED_SCHEDULE_DOCUMENT = WEEKLY_SCHEDULE_DOCUMENTS[0];
+const chronologicalBulletins = [...WEEKLY_SCHEDULE_DOCUMENTS].reverse();
 
-export const HAS_NEWER_PUBLISHED_SCHEDULE =
-  Boolean(LATEST_PUBLISHED_SCHEDULE_DOCUMENT) &&
-  LATEST_PUBLISHED_SCHEDULE_DOCUMENT.start > OFFICIAL_WEEK_META.end;
+/** Prefer the current bulletin, then the nearest upcoming one. */
+export function currentOrUpcomingBulletin(today: string): WeeklyScheduleDocument | undefined {
+  return chronologicalBulletins.find((document) =>
+    document.start > OFFICIAL_WEEK_META.end &&
+    document.publishedAt <= today &&
+    document.end >= today,
+  );
+}
 
 /** The integrated weekly PDF that published a given date, if any. */
 export const scheduleDocumentForDate = (date: string) =>

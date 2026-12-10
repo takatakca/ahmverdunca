@@ -3,8 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ExternalLink, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
-  HAS_NEWER_PUBLISHED_SCHEDULE,
-  LATEST_PUBLISHED_SCHEDULE_DOCUMENT,
+  currentOrUpcomingBulletin,
   OFFICIAL_WEEK_ACTIVITIES,
   OFFICIAL_WEEK_META,
 } from "@/data/official-week";
@@ -31,8 +30,7 @@ export function OfficialWeekPreview() {
   const inPublishedWeek =
     today >= OFFICIAL_WEEK_META.start && today <= OFFICIAL_WEEK_META.end;
 
-  const upcomingOfficialDocument =
-    HAS_NEWER_PUBLISHED_SCHEDULE ? LATEST_PUBLISHED_SCHEDULE_DOCUMENT : null;
+  const upcomingOfficialDocument = currentOrUpcomingBulletin(today);
   const upcomingRangeLabel = upcomingOfficialDocument
     ? `${formatDate(upcomingOfficialDocument.start, lang, { day: "numeric", month: "long" })} — ${formatDate(
         upcomingOfficialDocument.end,
@@ -73,7 +71,7 @@ export function OfficialWeekPreview() {
           >
             <div>
               <p className="eyebrow text-sport-foreground">
-                {lang === "fr" ? "Prochaine semaine publiée" : "Next published week"}
+                {lang === "fr" ? "Bulletin hebdomadaire officiel" : "Official weekly bulletin"}
               </p>
               <p className="mt-1 font-display text-2xl font-extrabold uppercase leading-none text-white">
                 {lang === "fr"

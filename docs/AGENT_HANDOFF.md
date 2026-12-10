@@ -1,5 +1,13 @@
 # AHM Verdun — active agent handoff
 
+## 2026-12-10 — public site and December schedules
+
+Read the [public HTTP evidence](DEPLOYMENT.md#public-release-observed-on-2026-12-10) for baseline `f4b04799`. The public SHA matches PR #416. [Voice Guardian](https://github.com/takatakca/ahmverdunca/actions/runs/48633002262) passed on that SHA. The scheduled [Voice monitor](https://github.com/takatakca/ahmverdunca/actions/runs/48514250380) skipped. Provider acceptance and rollback remain open.
+
+The verification branch adds the four official December PDF links, including the revised week 15 bulletin. It selects the current week, then the nearest published future week, by Montréal date. The historical 119 transcribed events still cite their own sources. Verify the merged SHA and actual public bulletin link after release.
+
+Outstanding decisions and evidence include carrier ownership, Voice preproduction and real calls, Family live entitlement lifecycle, authorized team games/feed, Meta syndication, real ad inventory, recurring schedules, youth media and association signoff on privacy, public contact and indexing. Protected database reconciliation belongs to the backend operator. See [task queue](TASK_QUEUE.md) and [release checklist](GO_LIVE_CHECKLIST.md).
+
 ## Latest verified checkpoint — 2026-12-05 (Montréal)
 
 - Repository `main` is now `3fe318bfe0c72022c97300cdc29268e31d81a42c`; PR [#415](https://github.com/takatakca/ahmverdunca/pull/415) merged at this SHA. The latest main CI [#47589993271](https://github.com/takatakca/ahmverdunca/actions/runs/47589993271) succeeded.

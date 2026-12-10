@@ -1,5 +1,9 @@
 # AHM Verdun — task queue
 
+## 2026-12-10 checkpoint
+
+The production version check for `f4b04799` is complete. The December PDF update covers document discovery and date selection. The continuous source feed, transcribed team events and external approvals remain separate tasks. PRs #401 and #403 were merged in November. The draft labels below describe the October queue. See [current handoff](AGENT_HANDOFF.md).
+
 Updated 2026-10-16. Consult `AGENTS.md`, top of `WORKLOG.md` and open PRs before claiming a task. Green CI is not release approval.
 
 | Priority | Task | Owner/state | Next action |
