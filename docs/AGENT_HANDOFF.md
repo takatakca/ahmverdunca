@@ -1,5 +1,12 @@
 # AHM Verdun — active agent handoff
 
+## 2026-12-09 21:35 EST — Taktak, LIVE verification blocked
+
+- main f4b04799ecd4e5fc8d832dbc24db7703320d7cc6 confirmed identical to PR #416 merge; comparison with #415 code baseline 3fe318bfe0c72022c97300cdc29268e31d81a42c changes only WORKLOG.md and docs/AGENT_HANDOFF.md. Neither proves the compiled LIVE SHA. Last historical observed LIVE 9882bf5c4a4fcae43f234ca097ec7cd740b97ffc (Dec 5), stale.
+- Fresh GET /healthz at 02:35:58 UTC: curl exit 6 DNS; alternate web access failed; direct TLS with historical IP 209.145.49.63 and original hostname failed curl exit 7. No HTTP response, no outage conclusion. No deployment or migration.
+- Drive migration plan AHMV-PROMPT-MIGRATION-VPS-COOLIFY.md located and read; historical plan retains external Supabase, so target PostgreSQL migration requires explicit inventory and read-only access. Current Coolify admin, secret presence and DB access unverified. Keep noindex and provider approvals unchanged.
+- Next: owner confirms Coolify app and secret presence (names only), enables Include Source Commit in Build, supplies authorized read-only DB access; obtain exact /healthz SHA and core routes/noindex from network-capable environment. No external send until task completed.
+
 ## Latest verified checkpoint — 2026-12-05 (Montréal)
 
 - Repository `main` is now `3fe318bfe0c72022c97300cdc29268e31d81a42c`; PR [#415](https://github.com/takatakca/ahmverdunca/pull/415) merged at this SHA. The latest main CI [#47589993271](https://github.com/takatakca/ahmverdunca/actions/runs/47589993271) succeeded.
