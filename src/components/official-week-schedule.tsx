@@ -241,8 +241,8 @@ export function OfficialWeekSchedule({ initialQuery = "" }: { initialQuery?: str
             }
           />
           <div className="flex flex-wrap gap-2">
-            {WEEKLY_SCHEDULE_DOCUMENTS.map((document, index) => (
-              <Button key={document.week} asChild variant={index === 0 ? "sport" : "outline-light"} size="sm">
+            {WEEKLY_SCHEDULE_DOCUMENTS.map((document) => (
+              <Button key={document.week} asChild variant={document === newerPublishedDocument ? "sport" : "outline-light"} size="sm">
                 <a href={document.sourceUrl} target="_blank" rel="noopener noreferrer">
                   {lang === "fr" ? `Semaine ${document.week}` : `Week ${document.week}`}
                   <ExternalLink className="size-4" />

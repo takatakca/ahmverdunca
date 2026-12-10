@@ -1,4 +1,4 @@
-- 2026-12-10 | Taktak | `docs/ahmv-verification-20261210` | active | Production /healthz reports main f4b04799. Verify public routes, indexing, build and provider acceptance records. | Record evidence in GitHub and Drive.
+- 2026-12-10 | Taktak | [PR #417](https://github.com/takatakca/ahmverdunca/pull/417) | Public baseline verified, December bulletin update in review | Main f4b04799 confirmed via HTTPS. PDF weeks 14–17 checked against the association index, week 15 revised Dec 6. Local schedule suite 75/75. [CI on 43c88f73](https://github.com/takatakca/ahmverdunca/actions/runs/48660817362) passed. | Verify final PR CI and post-merge public SHA and week 14 link. Operator/provider and association acceptance remain open.
 
 - 2026-12-05 | Taktak (continuation) | docs/ahmv-current-release-handoff-20261205 | active | Reconcile handoff with merged PR #415, latest main SHA and skipped Coolify deploy; keep launch gates fail-closed | Open documentation PR after updating handoff/worklog; no provider activation or external sends
 
