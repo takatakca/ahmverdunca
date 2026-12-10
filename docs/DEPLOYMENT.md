@@ -1,5 +1,23 @@
 # AHM Verdun — deployment
 
+## Public release observed on 2026-12-10
+
+At 17:12–17:15 Montréal, HTTPS requests to the public origin returned the following evidence for [main after PR #416](https://github.com/takatakca/ahmverdunca/commit/f4b04799ecd4e5fc8d832dbc24db7703320d7cc6).
+
+| Check | Observation |
+| --- | --- |
+| [/healthz](https://ahmverdun.ca/healthz) | HTTP 200, `ok: true`, service `ahmverdun-web`, release `f4b04799ecd4e5fc8d832dbc24db7703320d7cc6` |
+| Home, schedules, teams, news | HTTP 200, expected page titles, header and meta robots include noindex |
+| Search | HTTP 200, header and meta `noindex, follow` |
+| robots.txt and sitemap.xml | HTTP 200, canonical sitemap declared, XML contains 115 URL entries |
+| Homepage assets | Referenced site CSS and entry JavaScript returned nonempty content |
+| Women's teams and Louves M12B | HTTP 200, women's directory links to M12B, M12B page contains the schedule anchor |
+| Public phone status | HTTP 200, `public: false` |
+
+The public release matched main before the December bulletin update. The historical Coolify workflow with skipped steps cannot establish which mechanism deployed this SHA. The December 9 Drive migration brief requires owner-controlled preproduction and cutover approval for any infrastructure changes. An exact public release match on the existing site resolves the older request to redeploy solely to obtain a SHA.
+
+The [official schedule index](https://ahmverdun.com/pages/horaires-hebdomadaires) returned PDFs for weeks 14–17. The current production schedules page links to that index and exposes five direct archive PDFs (weeks 11, 10, 9, 5 and 4). The revised week 15 PDF is dated December 6. PDF last-modified values are evidence about these files only. Continuous ingestion and exact-team publication require separate acceptance.
+
 ## Current hosting proof and single-target selection — 2026-12-05
 
 At **06:32:55 UTC**, DNS A for `ahmverdun.ca` returned `209.145.49.63`; `GET /healthz` returned 200 with release `f9e333dbba1cd503803bf9ab29ddd92a9cdbee4d`; the homepage returned 200 with `X-Robots-Tag: noindex, nofollow`. This corroborates the documented Contabo/Coolify cutover and supersedes the old unversioned observation. PR #413 is a source repair, not proof of a new live release.

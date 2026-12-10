@@ -5,7 +5,7 @@ import {
   torontoLocalToIso,
   validateOfficialWeekSourceTimestamp,
 } from "../src/lib/official-week-snapshot.ts";
-import { OFFICIAL_WEEK_META, WEEKLY_SCHEDULE_DOCUMENTS } from "../src/data/official-week.ts";
+import { currentOrUpcomingBulletin, scheduleDocumentForDate, OFFICIAL_WEEK_META, WEEKLY_SCHEDULE_DOCUMENTS } from "../src/data/official-week.ts";
 
 const SOURCE_UPDATED_AT = "2026-11-04T22:30:00-05:00";
 const weekPdf = (week: number) => WEEKLY_SCHEDULE_DOCUMENTS.find((document) => document.week === week)?.sourceUrl;
@@ -71,4 +71,16 @@ test("category labels are derived only from labels explicitly present in the sou
     snapshot.events.find((event) => event.id === "ow-1102-2030-chacals")?.category,
     "WLLV",
   );
+});
+
+test("PDF-only weeks use Montréal date boundaries and preserve the transcribed archive", () => {
+  assert.equal(currentOrUpcomingBulletin("2026-11-20"), undefined);
+  assert.equal(currentOrUpcomingBulletin("2026-12-08")?.week, 15);
+  assert.equal(currentOrUpcomingBulletin("2026-12-10")?.week, 14);
+  assert.equal(currentOrUpcomingBulletin("2026-12-13")?.week, 14);
+  assert.equal(currentOrUpcomingBulletin("2026-12-14")?.week, 15);
+  assert.equal(currentOrUpcomingBulletin("2026-12-27")?.week, 16);
+  assert.equal(currentOrUpcomingBulletin("2027-01-03")?.week, 17);
+  assert.equal(currentOrUpcomingBulletin("2027-01-04"), undefined);
+  assert.equal(scheduleDocumentForDate("2026-12-10"), undefined);
 });

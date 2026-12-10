@@ -6,8 +6,7 @@ import { VoiceSearchButton } from "@/components/voice-search-button";
 import { AddToCalendarButton } from "@/components/add-to-calendar-button";
 import { ShareButton } from "@/components/share-button";
 import {
-  HAS_NEWER_PUBLISHED_SCHEDULE,
-  LATEST_PUBLISHED_SCHEDULE_DOCUMENT,
+  currentOrUpcomingBulletin,
   OFFICIAL_WEEK_ACTIVITIES,
   LEGACY_SCHEDULE_DOCUMENTS,
   OFFICIAL_WEEK_META,
@@ -162,8 +161,7 @@ export function OfficialWeekSchedule({ initialQuery = "" }: { initialQuery?: str
     year: "numeric",
   });
 
-  const newerPublishedDocument =
-    HAS_NEWER_PUBLISHED_SCHEDULE ? LATEST_PUBLISHED_SCHEDULE_DOCUMENT : null;
+  const newerPublishedDocument = currentOrUpcomingBulletin(today);
   const newerPublishedIsActive = Boolean(
     newerPublishedDocument &&
       today >= newerPublishedDocument.start &&
