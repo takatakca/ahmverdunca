@@ -18,7 +18,7 @@ jobs:
       - name: Seven public checks
         run: |
           /tmp/public-qa/bin/python - <<'PY'
-          from playwright.sync_api import sync_playwright
+          from playwright.sync_api import sync_playwright, expect
           import json
           origin = "https://ahmverdun.ca"
           expected = "fcda415b6fcd629995a5ab1a2852886498b9dd15"
@@ -42,7 +42,7 @@ jobs:
                       results[name] = True
                   except Exception as e:
                       results[name] = False
-                      print(name, type(e).__name__, flush=True)
+                      print(name, type(e).__name__, str(e).splitlines()[0][:180], flush=True)
               ctx = context(1440)
               page = ctx.new_page()
               page.goto(origin, wait_until="domcontentloaded")
@@ -65,7 +65,7 @@ jobs:
                           assert metrics["viewport"] == width and metrics["scroll"] <= width+1
                           if width < 1024:
                               page.get_by_role("button",name="Menu",exact=True).filter(visible=True).first.click(timeout=8000)
-                              assert page.get_by_role("navigation",name="Navigation mobile",exact=True).is_visible()
+                              expect(page.get_by_role("navigation",name="Navigation mobile",exact=True)).to_be_visible(timeout=8000)
                           else:
                               nav = page.get_by_role("navigation",name="Navigation principale",exact=True)
                               assert nav.is_visible()
