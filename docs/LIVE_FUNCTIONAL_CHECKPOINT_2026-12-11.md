@@ -10,3 +10,8 @@
 - Locale query precedence implemented and six assertions added; CI workflow includes the test. Branch push has no CI run because push trigger is main-only. Full CI remains pending.
 - Read-only contract review: Family signed host-only secure session, fail-closed entitlement introspection, TAKATAK billing authority, disabled-by-default premium flags, HTTPS payment URLs; team feed exact team validation, HTTPS and reduced public fields; Voice private bridge and privacy tests; SMS carrier attestation and activation gates. Prior CI passed these suites; actual provider acceptance not proven. No credentials or accounts used.
 - Next: review branch diff for sensitive data before opening a PR, run PR CI, obtain merge approval, verify deployed SHA and browser interactions. No external send or deployment configuration changes.
+
+## PR review checkpoint
+- Compared main fcda415 against branch e4c6a95: eight commits ahead, zero behind, six files, 46 additions and two removals. Reviewed added content; no sensitive values, personal data, physical addresses or IP addresses identified in the changes.
+- Draft PR #418 opened for locale fix and regression CI: https://github.com/takatakca/ahmverdunca/pull/418. Initial PR workflow lookup returned no runs; CI not yet certified. No merge or deployment authorized.
+- Next: inspect PR CI on its latest head, resolve failures if any, then await explicit merge approval. Existing production remains unchanged; Coolify operator gate and interactive/provider acceptance remain open.
