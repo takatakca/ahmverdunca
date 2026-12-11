@@ -58,6 +58,9 @@ jobs:
       - name: Audit dependency security
         run: bun audit --audit-level=high
 
+      - name: Language preference regression tests
+        run: bun test scripts/i18n-language.test.ts
+
       - name: Type check
         run: bunx tsc --noEmit
 
