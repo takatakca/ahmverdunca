@@ -22,8 +22,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("fr");
 
   useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("lang");
     const stored = readBrowserPreference(STORAGE_KEY);
-    if (stored === "en" || stored === "fr") setLangState(stored);
+    const initial = requested === "en" || requested === "fr" ? requested : stored;
+    if (initial === "en" || initial === "fr") setLangState(initial);
   }, []);
 
   useEffect(() => {
