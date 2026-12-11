@@ -5,6 +5,11 @@ import { translations, type TranslationKey } from "./translations";
 export type Lang = "fr" | "en";
 export type Localized = { fr: string; en: string };
 
+export function resolveInitialLanguage(search: string, stored: string | null): Lang {
+  const requested = new URLSearchParams(search).get("lang");
+  return requested === "en" || requested === "fr" ? requested : stored === "en" ? "en" : "fr";
+}
+
 const STORAGE_KEY = "ahmv-lang";
 
 interface I18nValue {
@@ -22,10 +27,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("fr");
 
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("lang");
-    const stored = readBrowserPreference(STORAGE_KEY);
-    const initial = requested === "en" || requested === "fr" ? requested : stored;
-    if (initial === "en" || initial === "fr") setLangState(initial);
+    setLangState(resolveInitialLanguage(window.location.search, readBrowserPreference(STORAGE_KEY)));
   }, []);
 
   useEffect(() => {
