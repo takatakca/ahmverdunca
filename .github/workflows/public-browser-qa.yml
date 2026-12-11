@@ -1,0 +1,80 @@
+name: Public Browser QA
+on:
+  push:
+    branches: [qa/public-browser-certification]
+    paths: ['.github/workflows/public-browser-qa.yml']
+permissions:
+  contents: read
+jobs:
+  public-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Install isolated browser
+        run: |
+          python3 -m venv /tmp/public-qa
+          /tmp/public-qa/bin/pip install playwright==1.55.0
+          /tmp/public-qa/bin/python -m playwright install --with-deps chromium
+      - name: Seven public checks
+        run: |
+          /tmp/public-qa/bin/python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          origin = "https://ahmverdun.ca"
+          expected = "fcda415b6fcd629995a5ab1a2852886498b9dd15"
+          results = {}
+          with sync_playwright() as p:
+              api = p.request.new_context()
+              def health():
+                  response = api.get(origin + "/healthz")
+                  data = response.json()
+                  assert response.ok and data.get("ok") is True and data.get("release") == expected
+                  print("HEALTH", expected, flush=True)
+              health()
+              browser = p.chromium.launch()
+              def context(width):
+                  ctx = browser.new_context(viewport={"width":width,"height":900}, reduced_motion="reduce", service_workers="block")
+                  ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/") and route.request.method in ("GET","HEAD") else route.abort())
+                  return ctx
+              def check(name, fn):
+                  try:
+                      fn()
+                      results[name] = True
+                  except Exception as e:
+                      results[name] = False
+                      print(name, type(e).__name__, flush=True)
+              ctx = context(1440)
+              page = ctx.new_page()
+              page.goto(origin, wait_until="domcontentloaded")
+              def language(code, label):
+                  page.get_by_role("button", name=code, exact=True).filter(visible=True).first.click(timeout=8000)
+                  page.wait_for_function("(code) => document.documentElement.lang === code", arg=code)
+                  assert page.get_by_role("navigation", name=label, exact=True).is_visible()
+              check("FR-to-EN", lambda: language("en","Main navigation"))
+              check("EN-to-FR", lambda: language("fr","Navigation principale"))
+              ctx.close()
+              for width in (320,390,768,1024,1440):
+                  def responsive():
+                      ctx = context(width)
+                      try:
+                          page = ctx.new_page()
+                          page.goto(origin, wait_until="domcontentloaded")
+                          page.evaluate("document.fonts.ready")
+                          metrics = page.evaluate("() => ({viewport:innerWidth,scroll:document.documentElement.scrollWidth})")
+                          print("WIDTH",width,json.dumps(metrics),flush=True)
+                          assert metrics["viewport"] == width and metrics["scroll"] <= width+1
+                          if width < 1024:
+                              page.get_by_role("button",name="Menu",exact=True).filter(visible=True).first.click(timeout=8000)
+                              assert page.get_by_role("navigation",name="Navigation mobile",exact=True).is_visible()
+                          else:
+                              nav = page.get_by_role("navigation",name="Navigation principale",exact=True)
+                              assert nav.is_visible()
+                              assert nav.evaluate("(n) => {const r=n.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth+1}")
+                      finally:
+                          ctx.close()
+                  check(str(width),responsive)
+              browser.close()
+              health()
+          print("RESULTS",json.dumps(results),flush=True)
+          assert len(results)==7 and all(results.values())
+          PY
