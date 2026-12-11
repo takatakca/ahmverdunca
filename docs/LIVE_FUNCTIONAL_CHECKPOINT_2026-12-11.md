@@ -5,3 +5,8 @@
 - New public read-only extraction: /connexion, /?lang=en and /horaires?lang=en returned content without extraction errors; all reported French language and responsive viewport metadata. Query parameter alone did not demonstrate English rendering. Actual language switch and viewport interaction remain unverified; no credentials submitted.
 - Coolify job 149564673538 emitted missing configuration notice; operator must configure protected authentication and then verify executed deployment steps. No secret values or infrastructure identifiers recorded.
 - Next: actual browser language toggle and responsive checks, authorized test account sign-in and entitlement lifecycle, then provider acceptance with approved test fixtures. No email, reset, purchase, sign-out, external send or deletion.
+
+## Locale regression and integration review
+- Locale query precedence implemented and six assertions added; CI workflow includes the test. Branch push has no CI run because push trigger is main-only. Full CI remains pending.
+- Read-only contract review: Family signed host-only secure session, fail-closed entitlement introspection, TAKATAK billing authority, disabled-by-default premium flags, HTTPS payment URLs; team feed exact team validation, HTTPS and reduced public fields; Voice private bridge and privacy tests; SMS carrier attestation and activation gates. Prior CI passed these suites; actual provider acceptance not proven. No credentials or accounts used.
+- Next: review branch diff for sensitive data before opening a PR, run PR CI, obtain merge approval, verify deployed SHA and browser interactions. No external send or deployment configuration changes.
