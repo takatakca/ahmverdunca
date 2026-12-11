@@ -1,3 +1,13 @@
+## 2026-12-11 — verified public release after PR #417
+
+- Current `main` merge SHA: `fcda415b6fcd629995a5ab1a2852886498b9dd15`; main CI run [48661666923](https://github.com/takatakca/ahmverdunca/actions/runs/48661666923) succeeded.
+- Public `GET https://ahmverdun.ca/healthz` returned HTTP-success content `{"ok":true,"service":"ahmverdun-web","release":"fcda415b6fcd629995a5ab1a2852886498b9dd15"}`. Exact public runtime SHA matches main.
+- Public route extraction succeeded for `/`, `/horaires`, `/equipes`, `/nouvelles`, `/equipes/feminin`, `/equipes/louves-m12b`, `/robots.txt`, `/sitemap.xml`, `/recherche`; sitemap lists 115 URLs. The inspected page metadata retained `noindex, nofollow`; `/recherche` is `noindex, follow`. `/horaires` surfaced 9 PDF links and current official week 14 (7–13 Dec 2026), published 9 Dec. `/nouvelles` showed 61 items. Louves M12B currently reports no upcoming activities published; do not invent them.
+- Coolify workflow [48661887723](https://github.com/takatakca/ahmverdunca/actions/runs/48661887723) has overall success, but `Trigger Coolify deployment`, `Verify live release on /healthz`, and `Verify core public routes and indexing policy` were skipped. Public SHA is independently verified; automated Coolify trigger/verification remains uncertified. MochaHost automatic deployment run [48661887870](https://github.com/takatakca/ahmverdunca/actions/runs/48661887870) skipped.
+- This is public HTTP extraction, not interactive browser, mobile visual, authenticated-user, payment, or provider acceptance testing. External gates remain: TAKATAK Auth/Parent Premium and protected backend reconciliation; Twilio/carrier/SMS/Voice; authorized team games/feed and Meta OAuth/moderation; youth media consent; association legal/privacy/indexing approval; real ad inventory/payments; continuous official schedule feed. Do not enable indexing or activate providers without owner/association approvals.
+- Next executable step: obtain operator-authorized Coolify/GitHub production-secret configuration and `Include Source Commit in Build`, then rerun the Coolify deployment workflow and require its trigger + exact-SHA + route checks to execute. In parallel, conduct real browser FR/EN responsive QA and authenticated flows using authorized test accounts. Preserve noindex.
+- No merge, purchase, email, reset, sign-out, secret exposure, or provider activation performed.
+
 # AHM Verdun — active agent handoff
 
 ## 2026-12-10 — public site and December schedules
