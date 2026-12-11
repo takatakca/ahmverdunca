@@ -48,8 +48,8 @@ jobs:
               page.goto(origin, wait_until="domcontentloaded")
               def language(code, label):
                   page.get_by_role("button", name=code, exact=True).filter(visible=True).first.click(timeout=8000)
-                  page.wait_for_function("(code) => document.documentElement.lang === code", arg=code)
-                  assert page.get_by_role("navigation", name=label, exact=True).is_visible()
+                  page.wait_for_function("(code) => document.documentElement.lang === code", arg=code, timeout=8000)
+                  expect(page.get_by_role("navigation", name=label, exact=True)).to_be_visible(timeout=8000)
               check("FR-to-EN", lambda: language("en","Main navigation"))
               check("EN-to-FR", lambda: language("fr","Navigation principale"))
               ctx.close()
