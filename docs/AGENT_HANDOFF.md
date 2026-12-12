@@ -1,5 +1,11 @@
 # AHM Verdun — active agent handoff
 
+## 2026-12-12 — weekly schedule follow-up
+
+Before release, production and main both reported `fcda415b6fcd629995a5ab1a2852886498b9dd15` ([main CI](https://github.com/takatakca/ahmverdunca/actions/runs/48661666923)). The home page showed both the correct week 14 PDF and the expired archive notice. The week 4 source confirms September 29 and 132,667 bytes. Run `bun test scripts/weekly-preview-render.test.tsx` separately to isolate its module mocks.
+
+See the release evidence on the PR for `fix/ahmv-weekly-preview-20261212`. Verify the public SHA, the week 14 link during December 7–13, the absence of the expired notice and the sitemap. Check actual deployment steps because [the previous Coolify job](https://github.com/takatakca/ahmverdunca/actions/runs/48661887723) skipped the trigger and both checks.
+
 ## 2026-12-10 — public site and December schedules
 
 Read the [public HTTP evidence](DEPLOYMENT.md#public-release-observed-on-2026-12-10) for baseline `f4b04799`. The public SHA matches PR #416. [Voice Guardian](https://github.com/takatakca/ahmverdunca/actions/runs/48633002262) passed on that SHA. The scheduled [Voice monitor](https://github.com/takatakca/ahmverdunca/actions/runs/48514250380) skipped. Provider acceptance and rollback remain open.
