@@ -31,6 +31,7 @@ export function OfficialWeekPreview() {
     today >= OFFICIAL_WEEK_META.start && today <= OFFICIAL_WEEK_META.end;
 
   const upcomingOfficialDocument = currentOrUpcomingBulletin(today);
+  const hasCurrentBulletin = upcomingOfficialDocument && upcomingOfficialDocument.start <= today;
   const upcomingRangeLabel = upcomingOfficialDocument
     ? `${formatDate(upcomingOfficialDocument.start, lang, { day: "numeric", month: "long" })} — ${formatDate(
         upcomingOfficialDocument.end,
@@ -167,12 +168,12 @@ export function OfficialWeekPreview() {
               );
             })}
           </div>
-        ) : (
+        ) : hasCurrentBulletin ? null : (
           <div className="mt-7 border border-navy-foreground/15 bg-navy-foreground/[0.04] p-5">
             <p className="text-sm text-navy-foreground/75">
               {lang === "fr"
-                ? "Le dernier PDF hebdomadaire intégré n'est plus dans sa semaine active. Ouvrez Horaires pour consulter les liens officiels."
-                : "The last integrated weekly PDF is no longer in its active week. Open Schedules for the official links."}
+                ? "Consultez les horaires officiels pour connaître les prochaines heures de glace."
+                : "Check the official schedules for upcoming ice times."}
             </p>
           </div>
         )}
