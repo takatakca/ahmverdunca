@@ -1,14 +1,10 @@
 import { readBrowserPreference, writeBrowserPreference } from "./browser-preferences";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { translations, type TranslationKey } from "./translations";
+import { resolveInitialLanguage, urlForLanguageChoice, type Lang } from "./language-preference";
 
-export type Lang = "fr" | "en";
+export type { Lang } from "./language-preference";
 export type Localized = { fr: string; en: string };
-
-export function resolveInitialLanguage(search: string, stored: string | null): Lang {
-  const requested = new URLSearchParams(search).get("lang");
-  return requested === "en" || requested === "fr" ? requested : stored === "en" ? "en" : "fr";
-}
 
 const STORAGE_KEY = "ahmv-lang";
 
@@ -37,6 +33,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
     writeBrowserPreference(STORAGE_KEY, l);
+    // A stale query would override this choice on reload. Keep router state and the back stack.
+    const href = urlForLanguageChoice(window.location.href, l);
+    if (href) {
+      try {
+        window.history.replaceState(window.history.state, "", href);
+      } catch {
+        // History can be restricted. The active language and stored preference still apply.
+      }
+    }
   }, []);
 
   const value = useMemo<I18nValue>(

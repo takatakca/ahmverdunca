@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { requestedLanguage } from "./lib/language-preference";
 import { applyPublicResponsePolicy } from "./lib/response-policy";
 import { handleAhmvTwilio } from "./lib/ahmv-twilio.server";
 import { handleAhmvPhoneStatus } from "./lib/ahmv-phone-status.server";
@@ -82,8 +83,10 @@ function legacyRedirect(request: Request) {
         ? "/galerie"
         : undefined);
   if (!target) return null;
-  // Preserve the public origin when TLS terminates before the app.
-  return new Response(null, { status: 308, headers: { Location: target } });
+  // Keep the public origin behind TLS termination and forward only the supported locale.
+  const language = requestedLanguage(url.searchParams);
+  const location = language ? target + "?lang=" + language : target;
+  return new Response(null, { status: 308, headers: { Location: location } });
 }
 
 async function getServerEntry(): Promise<ServerEntry> {

@@ -1,3 +1,11 @@
+## 2026-12-12 — #418 language on shared links
+
+At the start of this pass, the only open PR was [#418](https://github.com/takatakca/ahmverdunca/pull/418), ready for review at `fb3974f179ff3b59a8b56b2f3a72cbd2e92b101b` with [CI #1314](https://github.com/takatakca/ahmverdunca/actions/runs/49056216834) green on that revision. On this baseline, twelve GET/HEAD assertions failed. The browser also restored the old language after a keyboard switch and reload. See the [reproduction notes](https://github.com/takatakca/ahmverdunca/pull/418#issuecomment-7664840587) and the PR conversation for the latest exact head and its own CI result.
+
+- Run `bun test scripts/i18n-language.test.ts` and `python3 scripts/visual-smoke-language-links.py` against the local build as described below. The browser script only allows loopback page requests. It covers the old and current schedule links, keyboard focus, pressed states, a reload, search, fragment, history length and canonical URL at 390 and 1440 px.
+- After authorized publication, supplement the [release procedure](https://github.com/takatakca/ahmverdunca/pull/418#issuecomment-7664399363) with GET and HEAD on `/schedules?lang=en` and `/pages/2?lang=fr`. Expect relative 308 locations `/horaires?lang=en` and `/horaires?lang=fr`. Unsupported language values and unrelated query parameters must stay out of the redirect. With the opposite language saved, check the destination heading and selection. On `/horaires?q=M11&lang=fr#contenu`, choose EN by keyboard and reload. Confirm EN, the retained filter and fragment, and the query-free canonical URL. Repeat EN to FR.
+- No release was requested in this pass. A new public check was blocked by the site-access restriction. The 21:05 EST observation below remains historical. Require fresh public evidence before certifying this change.
+
 ## 2026-12-12 — #418 review and release boundary
 
 The last independent public observation at 21:05 EST was #419 on main at `537a2ad544e04a522841eaf84b68d7d12d7fe7b1`. The 20 configured legacy redirects returned 308 with an HTTP destination. Coolify [run 49016611746](https://github.com/takatakca/ahmverdunca/actions/runs/49016611746) skipped the trigger and both verification steps. The production mechanism and the Coolify and Lovable branch filters remain unconfirmed.
