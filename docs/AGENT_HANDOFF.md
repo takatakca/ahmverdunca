@@ -1,3 +1,7 @@
+## 2026-12-12 — PR-only production-build regression check
+
+Commit `4d088471015f1d6ec455d1a88a582fd6cc9a8798` passed [CI #1315](https://github.com/takatakca/ahmverdunca/actions/runs/49059789847/job/150908389148) before the browser step was added. The new PR step uses the built application on 127.0.0.1, the same pinned Playwright version as the schedule QA, and no live target. Check its own run in the PR conversation. The local redirect script now tests the 22 paths with and without explicit FR/EN, for GET and HEAD. Its later authorized public mode retains its existing request count. Main and publication status remain separate.
+
 ## 2026-12-12 — #418 language on shared links
 
 At the start of this pass, the only open PR was [#418](https://github.com/takatakca/ahmverdunca/pull/418), ready for review at `fb3974f179ff3b59a8b56b2f3a72cbd2e92b101b` with [CI #1314](https://github.com/takatakca/ahmverdunca/actions/runs/49056216834) green on that revision. On this baseline, twelve GET/HEAD assertions failed. The browser also restored the old language after a keyboard switch and reload. See the [reproduction notes](https://github.com/takatakca/ahmverdunca/pull/418#issuecomment-7664840587) and the PR conversation for the latest exact head and its own CI result.

@@ -151,3 +151,22 @@ jobs:
 
       - name: Validate production release artifact
         run: bun run check:release-artifact
+
+      - name: Verify PR language links on the local release
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          browser="$RUNNER_TEMP/ahmv-language-browser"
+          python3 -m venv "$browser"
+          "$browser/bin/pip" install --disable-pip-version-check playwright==1.55.0
+          "$browser/bin/python" -m playwright install --with-deps chromium --only-shell
+
+          HOST=127.0.0.1 PORT=8080 node .output/server/index.mjs &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --noproxy '*' -fsS --retry 15 --retry-connrefused --retry-delay 1 \
+            --max-time 10 http://127.0.0.1:8080/horaires > /dev/null
+          kill -0 "$server_pid"
+          "$browser/bin/python" scripts/verify-legacy-redirects.py
+          "$browser/bin/python" -u scripts/visual-smoke-language-links.py

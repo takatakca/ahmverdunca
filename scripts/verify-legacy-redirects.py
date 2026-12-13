@@ -68,16 +68,23 @@ def main():
             parser.error("A complete lowercase 40-character commit SHA is required")
         verify_release(sha)
     failures = []
+    # The language matrix is local only. Keep the public check at 22 URLs per method.
+    languages = (None,) if sha else (None, "fr", "en")
     for method in ("GET", "HEAD"):
-        passed = 0
-        for path, target in ROUTES.items():
-            status, location, _ = request(bool(sha), method, path)
-            if (status != 308 or location != target
-                    or urljoin(PUBLIC + path, location) != PUBLIC + target):
-                failures.append(f"{method} {path}: expected 308 and Location {target}")
-            else:
-                passed += 1
-        print(f"{method} {passed}/{len(ROUTES)} relative redirects preserving HTTPS")
+        for language in languages:
+            passed = 0
+            query = f"?from=archive&lang={language}&tag=hockey" if language else ""
+            suffix = f"?lang={language}" if language else ""
+            for path, target in ROUTES.items():
+                source = path + query
+                expected = target + suffix
+                status, location, _ = request(bool(sha), method, source)
+                if (status != 308 or location != expected
+                        or urljoin(PUBLIC + source, location) != PUBLIC + expected):
+                    failures.append(f"{method} {source}: expected 308 and Location {expected}")
+                else:
+                    passed += 1
+            print(f"{method} {passed}/{len(ROUTES)} relative redirects preserving HTTPS{suffix}")
     if sha:
         verify_release(sha)
     if failures:

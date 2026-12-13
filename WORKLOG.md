@@ -1,3 +1,5 @@
+- 2026-12-12 | Taktak | docs/live-certification-20261211 → [PR #418](https://github.com/takatakca/ahmverdunca/pull/418) | PR #418 | Exercise language links on the local PR release in Chromium. | Check the browser step before review and keep publication separate.
+
 - 2026-12-12 | Taktak | docs/live-certification-20261211 → [PR #418](https://github.com/takatakca/ahmverdunca/pull/418) | PR #418 | Keep FR/EN on legacy redirects and after an explicit change followed by a reload. | Review the new CI and local results on the PR before a separately authorized release.
 
 - 2026-12-12 | Taktak | docs/live-certification-20261211 → [PR #418](https://github.com/takatakca/ahmverdunca/pull/418) | PR #418 | Updated through #419. Preserve HTTPS on redirects and refresh the weekly bulletin at Montréal midnight alongside FR/EN hydration. | Check CI for the current commit and the release checklist in the PR before any authorized publication.
