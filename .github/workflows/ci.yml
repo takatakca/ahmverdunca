@@ -160,7 +160,10 @@ jobs:
           browser="$RUNNER_TEMP/ahmv-language-browser"
           python3 -m venv "$browser"
           "$browser/bin/pip" install --disable-pip-version-check playwright==1.55.0
-          "$browser/bin/python" -m playwright install --with-deps chromium --only-shell
+          # Use the runner browser without installing OS-specific Playwright packages.
+          CHROMIUM_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          export CHROMIUM_PATH
+          "$CHROMIUM_PATH" --version
 
           HOST=127.0.0.1 PORT=8080 node .output/server/index.mjs &
           server_pid=$!
