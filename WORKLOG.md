@@ -1,4 +1,4 @@
-- 2026-12-11 | ChatGPT | docs/live-certification-20261211 | active | Verify post-PR #417 public SHA and routes, reconcile Drive handoff | Record evidence and remaining provider gates; no merge or email
+- 2026-12-12 | Taktak | docs/live-certification-20261211 → [PR #418](https://github.com/takatakca/ahmverdunca/pull/418) | PR #418 | Updated through #419. Preserve HTTPS on redirects and refresh the weekly bulletin at Montréal midnight alongside FR/EN hydration. | Check CI for the current commit and the release checklist in the PR before any authorized publication.
 
 - 2026-12-10 | Taktak | [PR #417](https://github.com/takatakca/ahmverdunca/pull/417) | Public baseline verified, December bulletin update in review | Main f4b04799 confirmed via HTTPS. PDF weeks 14–17 checked against the association index, week 15 revised Dec 6. Local schedule suite 75/75. [CI on 43c88f73](https://github.com/takatakca/ahmverdunca/actions/runs/48660817362) passed. | Verify final PR CI and post-merge public SHA and week 14 link. Operator/provider and association acceptance remain open.
 

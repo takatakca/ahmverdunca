@@ -82,7 +82,8 @@ function legacyRedirect(request: Request) {
         ? "/galerie"
         : undefined);
   if (!target) return null;
-  return Response.redirect(new URL(target, url.origin), 308);
+  // Preserve the public origin when TLS terminates before the app.
+  return new Response(null, { status: 308, headers: { Location: target } });
 }
 
 async function getServerEntry(): Promise<ServerEntry> {

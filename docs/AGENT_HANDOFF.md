@@ -1,3 +1,14 @@
+## 2026-12-12 — #418 review and release boundary
+
+The last independent public observation at 21:05 EST was #419 on main at `537a2ad544e04a522841eaf84b68d7d12d7fe7b1`. The 20 configured legacy redirects returned 308 with an HTTP destination. Coolify [run 49016611746](https://github.com/takatakca/ahmverdunca/actions/runs/49016611746) skipped the trigger and both verification steps. The production mechanism and the Coolify and Lovable branch filters remain unconfirmed.
+
+[PR #418](https://github.com/takatakca/ahmverdunca/pull/418) brings the branch through #419 without rewriting its history. It keeps the language preference change, sends relative redirects and subscribes the schedule page to the existing Montréal date hook. The hook refreshes on focus and once a minute. See the PR conversation for the tested head, the CI result and the publication checklist. Review does not authorize release.
+
+- Run `bun run test:schedule-normalizer` for the calendar boundaries. Run `bun test scripts/weekly-preview-render.test.tsx` separately because its module mocks are local to its test process.
+- After a local build, serve the output on loopback with `HOST=127.0.0.1 PORT=8080 node .output/server/index.mjs`. Run `python3 scripts/verify-legacy-redirects.py` and `python3 scripts/visual-smoke-week-rollover.py` in a second shell with Playwright and Chromium installed. The latter uses simulated dates for the December 2026 schedule fixture.
+- After a separately authorized publication, use `python3 scripts/verify-legacy-redirects.py --live-sha "$EXPECTED_MAIN_SHA"` with the actual 40-character post-integration SHA of main. Require matching health before and after all 22 GET and 22 HEAD cases. Confirm deployed browser behavior, core routes and noindex separately. Never use a PR head or synthetic integration SHA as public release evidence.
+- Leave authenticated Family, provider, association, and indexing approvals separate. Preserve access boundaries and avoid any duplicate trigger or direct site replacement.
+
 ## 2026-12-11 — verified public release after PR #417
 
 - Current `main` merge SHA: `fcda415b6fcd629995a5ab1a2852886498b9dd15`; main CI run [48661666923](https://github.com/takatakca/ahmverdunca/actions/runs/48661666923) succeeded.
