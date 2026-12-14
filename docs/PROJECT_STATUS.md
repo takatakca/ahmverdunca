@@ -2,10 +2,9 @@
 
 ## 2026-12-14 — release identity and Coolify health hardening (NO-GO LIVE)
 
-Draft [PR #420](https://github.com/takatakca/ahmverdunca/pull/420) adds full 40-hex release identity validation and strict Coolify `/healthz` verification. Local isolated checks: identity 20/20, response parser 10/10, shell syntax PASS. Exact-final-head GitHub CI is still pending and no production release is claimed.
+Draft [PR #420](https://github.com/takatakca/ahmverdunca/pull/420), head `f2e3e63867f74e900356c8cc7d5b678434dcc38c`, adds strict full-SHA release identity and exact Coolify `/healthz` verification. Exact-head [CI #49298881464](https://github.com/takatakca/ahmverdunca/actions/runs/49298881464) completed successfully: 40/40 workflow steps, typecheck, tests, lint, production build and release artifact. The first CI run found a stale contract assertion; it was corrected and the final head passed. ESLint: 17 warnings, 0 errors. High-threshold Bun audit: no findings at threshold (2 below); production npm audit: 0 vulnerabilities.
 
-Five direct .ca/Voice probes in this environment failed during DNS resolution, before any HTTP response. The public origin status and current production SHA are therefore unknown; do not label the site down or live from these probes. The association's separate .com index and week 15 PDF confirm the official week 15 schedule (14–20 Dec 2026, revised 6 Dec), not the .ca rendering. Keep noindex and provider/association approvals gated. See [live recheck](LIVE-RECHECK-2026-12-14.md).
-
+Five direct .ca/Voice probes failed at DNS resolution before HTTP; public origin status and current runtime SHA remain unknown. This is not proof of an origin outage. The separate association .com index and week 15 PDF confirm 14–20 Dec 2026, revised/published 6 Dec, not the .ca rendering. Keep noindex and provider/association approvals gated. No merge/deployment. See [live recheck](LIVE-RECHECK-2026-12-14.md).
 
 ## 2026-12-10
 
