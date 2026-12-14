@@ -6,6 +6,7 @@ const manual = readFileSync(".github/workflows/deploy-production.yml", "utf8");
 const pre = readFileSync(".github/workflows/deploy-preproduction.yml", "utf8");
 const sftp = readFileSync("scripts/deploy-production-sftp.sh", "utf8");
 const server = readFileSync("src/server.ts", "utf8");
+const releaseIdentity = readFileSync("src/lib/release-identity.ts", "utf8");
 
 assert.match(auto, /concurrency:\s*\n\s*group: ahmverdun-production-auto\s*\n\s*cancel-in-progress: true/);
 assert.match(manual, /concurrency:\s*\n\s*group: ahmverdun-production-auto\s*\n\s*cancel-in-progress: true/);
@@ -56,11 +57,23 @@ assert.ok(coolify.includes("COOLIFY_DEPLOY_WEBHOOK: " + "${{ secrets.COOLIFY_DEP
 assert.ok(coolify.includes("COOLIFY_API_TOKEN: " + "${{ secrets.COOLIFY_API_TOKEN }}"));
 assert.ok(coolify.includes("github.event.workflow_run.conclusion == 'success'"));
 assert.ok(coolify.includes("github.event.workflow_run.head_branch == 'main'"));
-assert.ok(coolify.includes('"\\"release\\":\\"$want\\""'));
+assert.ok(coolify.includes('if [[ ! "$want" =~ ^[0-9a-f]{40}$ ]]'));
+assert.ok(coolify.includes("curl -sS --proto '=https'"));
+assert.ok(coolify.includes('python3 - "$body_file" "$want" <<\'PY\''));
+assert.ok(coolify.includes('payload.get("ok") is not True'));
+assert.ok(coolify.includes('payload.get("service") != "ahmverdun-web"'));
+assert.ok(coolify.includes('re.fullmatch(r"[0-9a-fA-F]{40}", release)'));
+assert.ok(coolify.includes('release.lower() != sys.argv[2]'));
+assert.ok(coolify.includes("max-filesize 65536"));
+assert.ok(!coolify.includes('echo "attempt $attempt/40: $body"'));
+assert.doesNotMatch(coolify, /curl[^\n]*(?:--location| -L)/);
 assert.ok(coolify.includes("PUBLIC_INDEXING: " + "${{ vars.AHMV_PUBLIC_INDEXING || 'false' }}"));
 assert.ok(coolify.includes("grep -qi '^x-robots-tag:.*noindex'"));
 assert.match(server, /process\.env\["SOURCE_COMMIT"\]/);
-assert.match(server, /\[0-9a-f\]\{7,40\}/);
+assert.match(server, /resolveReleaseIdentity\(/);
+assert.ok(releaseIdentity.includes("/^[0-9a-f]{40}$/i"));
+assert.ok(releaseIdentity.includes('return "unversioned"'));
+assert.doesNotMatch(server, /\[0-9a-f\]\{7,40\}/);
 
 // Evaluate the actual job conditions for supported target and CI states.
 // The repository variable selects one automatic writer; unknown targets fail closed.
