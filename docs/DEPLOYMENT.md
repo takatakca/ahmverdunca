@@ -1,5 +1,14 @@
 # AHM Verdun — deployment
 
+## Public verification — 2026-12-14
+
+Five direct HTTPS probes to `ahmverdun.ca`, `www.ahmverdun.ca` and `voice.ahmverdun.ca` failed at DNS resolution in this execution environment; no HTTP response or production SHA was obtained. Web retrieval of those .ca/Voice URLs was also inaccessible. This is not evidence of an origin outage and does not certify any release.
+
+The separate association source [weekly index](https://ahmverdun.com/pages/horaires-hebdomadaires) and [week 15 PDF](https://ahmverdun.com/storage/pages/files/cGcDWJaxqQ3g5DG7W2xOhdcXzpSE2vLgh3VVYddr.pdf) were readable and identify 14–20 December 2026, revised/published 6 December. This does not prove that the .ca site serves the same bulletin.
+
+Draft [PR #420](https://github.com/takatakca/ahmverdunca/pull/420) hardens release identity and Coolify health verification. No merge or deployment was performed. Require exact-final-head CI, owner-provided redacted Coolify/Lovable configuration evidence, and a fresh exact-SHA public HTTPS check before release acceptance. Keep public indexing disabled. Detailed record: [LIVE-RECHECK-2026-12-14.md](LIVE-RECHECK-2026-12-14.md).
+
+
 ## Public release observed on 2026-12-10
 
 At 17:12–17:15 Montréal, HTTPS requests to the public origin returned the following evidence for [main after PR #416](https://github.com/takatakca/ahmverdunca/commit/f4b04799ecd4e5fc8d832dbc24db7703320d7cc6).
