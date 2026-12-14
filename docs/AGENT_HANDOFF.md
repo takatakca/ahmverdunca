@@ -1,5 +1,15 @@
 # AHM Verdun — active agent handoff
 
+## 2026-12-14 — successor: release identity and live verification (NO-GO)
+
+- This session deliberately did not modify Havana: Havana PR #55 and the Promo Havana Phase-2 Drive checkpoint both changed while taking over, indicating concurrent work. The independent project selected and recorded here is `takatakca/ahmverdunca`.
+- Main observed: `537a2ad544e04a522841eaf84b68d7d12d7fe7b1`. Existing PR #418 remains open/unmerged at `f71f5421c2631ebeb64a0c858a67fac07729f572`; its recorded CI #1317 passed 43/43 steps. No changes to #418.
+- New branch `fix/release-identity-coolify-health-20261214`; draft [PR #420](https://github.com/takatakca/ahmverdunca/pull/420). It hardens full-SHA release identity and requires a strict HTTP 200/JSON/service/exact-SHA health response. Local isolated tests 20/20 identity, 10/10 health parser and shell syntax PASS. Full exact-final-head CI remains pending.
+- Five direct .ca/Voice probes could not resolve DNS in this environment; no HTTP status or current production SHA was obtained. This is not proof of origin outage. The separate official .com week 15 index/PDF confirms 14–20 Dec 2026 and publication/revision 6 Dec, but not .ca rendering.
+- Next: inspect latest PR #420 exact-head CI; obtain redacted read-only Coolify/Lovable repo/branch/domain/filter/source-commit settings from the owner; repeat direct HTTPS probes from a working authorized environment; preserve noindex and separate provider/association gates. No merge/deploy/secret/provider action.
+- Detailed evidence: [docs/LIVE-RECHECK-2026-12-14.md](LIVE-RECHECK-2026-12-14.md).
+
+
 ## 2026-12-12 — weekly schedule follow-up
 
 Before release, production and main both reported `fcda415b6fcd629995a5ab1a2852886498b9dd15` ([main CI](https://github.com/takatakca/ahmverdunca/actions/runs/48661666923)). The home page showed both the correct week 14 PDF and the expired archive notice. The week 4 source confirms September 29 and 132,667 bytes. Run `bun test scripts/weekly-preview-render.test.tsx` separately to isolate its module mocks.
