@@ -1,5 +1,12 @@
 # AHM Verdun — PROJECT STATUS
 
+## 2026-12-14 — release identity and Coolify health hardening (NO-GO LIVE)
+
+Draft [PR #420](https://github.com/takatakca/ahmverdunca/pull/420) adds full 40-hex release identity validation and strict Coolify `/healthz` verification. Local isolated checks: identity 20/20, response parser 10/10, shell syntax PASS. Exact-final-head GitHub CI is still pending and no production release is claimed.
+
+Five direct .ca/Voice probes in this environment failed during DNS resolution, before any HTTP response. The public origin status and current production SHA are therefore unknown; do not label the site down or live from these probes. The association's separate .com index and week 15 PDF confirm the official week 15 schedule (14–20 Dec 2026, revised 6 Dec), not the .ca rendering. Keep noindex and provider/association approvals gated. See [live recheck](LIVE-RECHECK-2026-12-14.md).
+
+
 ## 2026-12-10
 
 The production domain reported the full SHA of main after PR #416. The core routes and noindex policy passed direct checks. The [HTTP verification record](DEPLOYMENT.md#public-release-observed-on-2026-12-10) lists the observations. The public phone endpoint reported disabled. The outstanding provider and association acceptance items are recorded in the [current handoff](AGENT_HANDOFF.md).
