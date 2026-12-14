@@ -2,12 +2,11 @@
 
 ## Public verification — 2026-12-14
 
-Five direct HTTPS probes to `ahmverdun.ca`, `www.ahmverdun.ca` and `voice.ahmverdun.ca` failed at DNS resolution in this execution environment; no HTTP response or production SHA was obtained. Web retrieval of those .ca/Voice URLs was also inaccessible. This is not evidence of an origin outage and does not certify any release.
+Five direct HTTPS probes to `ahmverdun.ca`, `www.ahmverdun.ca` and `voice.ahmverdun.ca` were repeated after the final PR CI and failed at DNS resolution (curl exit 6, HTTP 000). No HTTP response or current production SHA was obtained. This is an environment/DNS observation, not proof of origin outage.
 
-The separate association source [weekly index](https://ahmverdun.com/pages/horaires-hebdomadaires) and [week 15 PDF](https://ahmverdun.com/storage/pages/files/cGcDWJaxqQ3g5DG7W2xOhdcXzpSE2vLgh3VVYddr.pdf) were readable and identify 14–20 December 2026, revised/published 6 December. This does not prove that the .ca site serves the same bulletin.
+The separate association [weekly index](https://ahmverdun.com/pages/horaires-hebdomadaires) and [week 15 PDF](https://ahmverdun.com/storage/pages/files/cGcDWJaxqQ3g5DG7W2xOhdcXzpSE2vLgh3VVYddr.pdf) were readable and identify 14–20 December 2026, revised/published 6 December. This does not prove the .ca site serves the same bulletin.
 
-Draft [PR #420](https://github.com/takatakca/ahmverdunca/pull/420) hardens release identity and Coolify health verification. No merge or deployment was performed. Require exact-final-head CI, owner-provided redacted Coolify/Lovable configuration evidence, and a fresh exact-SHA public HTTPS check before release acceptance. Keep public indexing disabled. Detailed record: [LIVE-RECHECK-2026-12-14.md](LIVE-RECHECK-2026-12-14.md).
-
+Draft [PR #420](https://github.com/takatakca/ahmverdunca/pull/420), final head `f2e3e63867f74e900356c8cc7d5b678434dcc38c`, passed exact-head [CI #49298881464](https://github.com/takatakca/ahmverdunca/actions/runs/49298881464) with 40/40 steps, including typecheck, tests, build and release artifact. No merge or deployment was performed. Require owner-provided redacted Coolify/Lovable configuration evidence and a fresh exact-SHA public HTTPS check before release acceptance. Keep public indexing disabled. Detailed record: [LIVE-RECHECK-2026-12-14.md](LIVE-RECHECK-2026-12-14.md).
 
 ## Public release observed on 2026-12-10
 
