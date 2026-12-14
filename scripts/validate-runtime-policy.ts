@@ -2,6 +2,7 @@ import {
   applyPublicResponsePolicy,
   robotsDirectiveForResponse,
 } from "../src/lib/response-policy";
+import { resolveReleaseIdentity } from "../src/lib/release-identity";
 
 const failures: string[] = [];
 
@@ -42,6 +43,35 @@ const privateExperience = applyPublicResponsePolicy(
 
 expect("private experience cache", privateExperience.headers.get("Cache-Control"), "private, no-store");
 expect("private experience robots", privateExperience.headers.get("X-Robots-Tag"), "noindex, nofollow");
+
+
+const identityShaA = "a".repeat(40);
+const identityShaB = "b".repeat(40);
+const releaseIdentityCases: Array<[string, unknown, unknown, string]> = [
+  ["no metadata", undefined, undefined, "unversioned"],
+  ["build SHA", identityShaA, undefined, identityShaA],
+  ["runtime SHA", undefined, identityShaA, identityShaA],
+  ["uppercase build", identityShaA.toUpperCase(), undefined, identityShaA],
+  ["uppercase runtime", undefined, identityShaA.toUpperCase(), identityShaA],
+  ["matching metadata", identityShaA, identityShaA, identityShaA],
+  ["matching case-insensitive metadata", identityShaA.toUpperCase(), identityShaA, identityShaA],
+  ["short build SHA", identityShaA.slice(0, 7), undefined, "unversioned"],
+  ["short runtime SHA", undefined, identityShaA.slice(0, 7), "unversioned"],
+  ["non-hex build SHA", "g".repeat(40), undefined, "unversioned"],
+  ["non-hex runtime SHA", undefined, "g".repeat(40), "unversioned"],
+  ["long build SHA", identityShaA + "a", undefined, "unversioned"],
+  ["long runtime SHA", undefined, identityShaA + "a", "unversioned"],
+  ["conflicting metadata", identityShaA, identityShaB, "unversioned"],
+  ["malformed build with valid runtime", "abc", identityShaA, "unversioned"],
+  ["valid build with malformed runtime", identityShaA, "not-a-sha", "unversioned"],
+  ["empty build", "", undefined, "unversioned"],
+  ["whitespace build", "   ", undefined, "unversioned"],
+  ["non-string build", 42, undefined, "unversioned"],
+  ["non-string runtime", undefined, 42, "unversioned"],
+];
+for (const [label, buildSha, sourceCommit, expected] of releaseIdentityCases) {
+  expect(`release identity ${label}`, resolveReleaseIdentity(buildSha, sourceCommit), expected);
+}
 
 if (failures.length) {
   console.error("Runtime policy validation failed:");
