@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { resolveReleaseIdentity } from "./lib/release-identity";
 import { applyPublicResponsePolicy } from "./lib/response-policy";
 import { handleAhmvTwilio } from "./lib/ahmv-twilio.server";
 import { handleAhmvPhoneStatus } from "./lib/ahmv-phone-status.server";
@@ -39,15 +40,10 @@ const PUBLIC_INDEXING_ENABLED = import.meta.env["VITE_PUBLIC_INDEXING"] === "tru
 // GitHub Actions bakes the SHA in at build time (VITE_AHMV_BUILD_SHA). Coolify
 // exposes the deployed commit at runtime as SOURCE_COMMIT when "Include Source
 // Commit in Build" is enabled. Only a hex commit SHA is ever echoed publicly.
-const COOLIFY_SOURCE_COMMIT = (
-  typeof process === "undefined" ? undefined : process.env["SOURCE_COMMIT"]
-)?.trim();
-const BUILD_RELEASE_SHA =
-  import.meta.env["VITE_AHMV_BUILD_SHA"]?.trim() ||
-  (COOLIFY_SOURCE_COMMIT && /^[0-9a-f]{7,40}$/i.test(COOLIFY_SOURCE_COMMIT)
-    ? COOLIFY_SOURCE_COMMIT.toLowerCase()
-    : "") ||
-  "unversioned";
+const BUILD_RELEASE_SHA = resolveReleaseIdentity(
+  import.meta.env["VITE_AHMV_BUILD_SHA"],
+  typeof process === "undefined" ? undefined : process.env["SOURCE_COMMIT"],
+);
 
 const LEGACY_REDIRECTS: Record<string, string> = {
   "/index": "/",
