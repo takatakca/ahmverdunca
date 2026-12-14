@@ -2,11 +2,13 @@
 
 ## Public verification — 2026-12-14
 
-Five direct HTTPS probes to `ahmverdun.ca`, `www.ahmverdun.ca` and `voice.ahmverdun.ca` were repeated after the final PR CI and failed at DNS resolution (curl exit 6, HTTP 000). No HTTP response or current production SHA was obtained. This is an environment/DNS observation, not proof of origin outage.
+Five direct HTTPS probes to `ahmverdun.ca`, `www.ahmverdun.ca` and `voice.ahmverdun.ca` failed at DNS resolution (curl exit 6, HTTP 000). No HTTP response or current production SHA was obtained. This is an environment/DNS observation, not proof of origin outage.
+
+Main `537a2ad544e04a522841eaf84b68d7d12d7fe7b1` has green CI [#49016531529](https://github.com/takatakca/ahmverdunca/actions/runs/49016531529), but its Coolify workflow [#49016611746](https://github.com/takatakca/ahmverdunca/actions/runs/49016611746) skipped the deployment trigger, `/healthz` and core-route checks because the webhook/API token were not both configured. Lovable project `636d3640-c370-4c79-9fbc-4ecdc3f91e64` is unpublished (`is_published=false`), `workspace_edit`, last edited 2026-09-19 at `b9365d64ad5d37f7e9fcb92799104f1de7967bcc`; its preview URL is not a production URL.
 
 The separate association [weekly index](https://ahmverdun.com/pages/horaires-hebdomadaires) and [week 15 PDF](https://ahmverdun.com/storage/pages/files/cGcDWJaxqQ3g5DG7W2xOhdcXzpSE2vLgh3VVYddr.pdf) were readable and identify 14–20 December 2026, revised/published 6 December. This does not prove the .ca site serves the same bulletin.
 
-Draft [PR #420](https://github.com/takatakca/ahmverdunca/pull/420), final head `f2e3e63867f74e900356c8cc7d5b678434dcc38c`, passed exact-head [CI #49298881464](https://github.com/takatakca/ahmverdunca/actions/runs/49298881464) with 40/40 steps, including typecheck, tests, build and release artifact. No merge or deployment was performed. Require owner-provided redacted Coolify/Lovable configuration evidence and a fresh exact-SHA public HTTPS check before release acceptance. Keep public indexing disabled. Detailed record: [LIVE-RECHECK-2026-12-14.md](LIVE-RECHECK-2026-12-14.md).
+Draft [PR #420](https://github.com/takatakca/ahmverdunca/pull/420) passed code-head CI #49298881464 and documentation-head CI #49299537119 (41/41 on the latter). No merge or deployment was performed. Require owner-provided redacted Coolify/Lovable configuration evidence and a fresh exact-SHA public HTTPS check before release acceptance. Keep public indexing disabled. Detailed record: [LIVE-RECHECK-2026-12-14.md](LIVE-RECHECK-2026-12-14.md).
 
 ## Public release observed on 2026-12-10
 
