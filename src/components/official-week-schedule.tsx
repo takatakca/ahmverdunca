@@ -16,6 +16,7 @@ import {
 import { formatDate, useI18n } from "@/lib/i18n";
 import { arenaDirectionsTargetForVenue } from "@/data/arenas";
 import { montrealDateKey, montrealTimeKey } from "@/lib/montreal-date";
+import { useMontrealDate } from "@/lib/use-montreal-date";
 import { cn } from "@/lib/utils";
 import { ContentContributionButton } from "@/components/content-contribution-button";
 import { useContentOverlayRegistry } from "@/lib/community-content";
@@ -142,7 +143,7 @@ export function OfficialWeekSchedule({ initialQuery = "" }: { initialQuery?: str
       ),
     [contentRegistry.overlays],
   );
-  const today = montrealDateKey();
+  const today = useMontrealDate();
   const weekActive = today >= OFFICIAL_WEEK_META.start && today <= OFFICIAL_WEEK_META.end;
   const weekExpired = today > OFFICIAL_WEEK_META.end;
   const weekUpcoming = today < OFFICIAL_WEEK_META.start;

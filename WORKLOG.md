@@ -1,3 +1,9 @@
+- 2026-12-12 | Taktak | docs/live-certification-20261211 → [PR #418](https://github.com/takatakca/ahmverdunca/pull/418) | PR #418 | Exercise language links on the local PR release in Chromium. | Check the browser step before review and keep publication separate.
+
+- 2026-12-12 | Taktak | docs/live-certification-20261211 → [PR #418](https://github.com/takatakca/ahmverdunca/pull/418) | PR #418 | Keep FR/EN on legacy redirects and after an explicit change followed by a reload. | Review the new CI and local results on the PR before a separately authorized release.
+
+- 2026-12-12 | Taktak | docs/live-certification-20261211 → [PR #418](https://github.com/takatakca/ahmverdunca/pull/418) | PR #418 | Updated through #419. Preserve HTTPS on redirects and refresh the weekly bulletin at Montréal midnight alongside FR/EN hydration. | Check CI for the current commit and the release checklist in the PR before any authorized publication.
+
 - 2026-12-10 | Taktak | [PR #417](https://github.com/takatakca/ahmverdunca/pull/417) | Public baseline verified, December bulletin update in review | Main f4b04799 confirmed via HTTPS. PDF weeks 14–17 checked against the association index, week 15 revised Dec 6. Local schedule suite 75/75. [CI on 43c88f73](https://github.com/takatakca/ahmverdunca/actions/runs/48660817362) passed. | Verify final PR CI and post-merge public SHA and week 14 link. Operator/provider and association acceptance remain open.
 
 - 2026-12-05 | Taktak (continuation) | docs/ahmv-current-release-handoff-20261205 | active | Reconcile handoff with merged PR #415, latest main SHA and skipped Coolify deploy; keep launch gates fail-closed | Open documentation PR after updating handoff/worklog; no provider activation or external sends
