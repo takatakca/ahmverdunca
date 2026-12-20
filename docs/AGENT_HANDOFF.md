@@ -1,3 +1,42 @@
+## 2026-12-19 — PR #420 · intégration pour revue
+
+Branche de départ f4a5cb00d948f5fa8ddef72d1ff0c2f6694a2119, main 9c0b1df0cc9c52860b9b054f0bfb7ca7d82d9d0e. Le serveur garde le choix de langue de main et la validation du SHA de la branche. Les deux journaux sont conservés. Les tests locaux des deux fonctions passent sur 109 cas. La CI de la tête résultante reste à vérifier. Aucun déploiement, aucune modification d’accès ni activation de service. La version en ligne n’est pas certifiée ici. Prochaine étape — relire les contrôles de la PR et obtenir la décision de publication.
+
+## 2026-12-12 — PR-only production-build regression check
+
+Commit `4d088471015f1d6ec455d1a88a582fd6cc9a8798` passed [CI #1315](https://github.com/takatakca/ahmverdunca/actions/runs/49059789847/job/150908389148) before the browser step was added. The new PR step uses the built application on 127.0.0.1, the same pinned Playwright version as the schedule QA, and no live target. Check its own run in the PR conversation. The local redirect script now tests the 22 paths with and without explicit FR/EN, for GET and HEAD. Its later authorized public mode retains its existing request count. Main and publication status remain separate.
+
+## 2026-12-12 — #418 language on shared links
+
+At the start of this pass, the only open PR was [#418](https://github.com/takatakca/ahmverdunca/pull/418), ready for review at `fb3974f179ff3b59a8b56b2f3a72cbd2e92b101b` with [CI #1314](https://github.com/takatakca/ahmverdunca/actions/runs/49056216834) green on that revision. On this baseline, twelve GET/HEAD assertions failed. The browser also restored the old language after a keyboard switch and reload. See the [reproduction notes](https://github.com/takatakca/ahmverdunca/pull/418#issuecomment-7664840587) and the PR conversation for the latest exact head and its own CI result.
+
+- Run `bun test scripts/i18n-language.test.ts` and `python3 scripts/visual-smoke-language-links.py` against the local build as described below. The browser script only allows loopback page requests. It covers the old and current schedule links, keyboard focus, pressed states, a reload, search, fragment, history length and canonical URL at 390 and 1440 px.
+- After authorized publication, supplement the [release procedure](https://github.com/takatakca/ahmverdunca/pull/418#issuecomment-7664399363) with GET and HEAD on `/schedules?lang=en` and `/pages/2?lang=fr`. Expect relative 308 locations `/horaires?lang=en` and `/horaires?lang=fr`. Unsupported language values and unrelated query parameters must stay out of the redirect. With the opposite language saved, check the destination heading and selection. On `/horaires?q=M11&lang=fr#contenu`, choose EN by keyboard and reload. Confirm EN, the retained filter and fragment, and the query-free canonical URL. Repeat EN to FR.
+- No release was requested in this pass. A new public check was blocked by the site-access restriction. The 21:05 EST observation below remains historical. Require fresh public evidence before certifying this change.
+
+## 2026-12-12 — #418 review and release boundary
+
+The last independent public observation at 21:05 EST was #419 on main at `537a2ad544e04a522841eaf84b68d7d12d7fe7b1`. The 20 configured legacy redirects returned 308 with an HTTP destination. Coolify [run 49016611746](https://github.com/takatakca/ahmverdunca/actions/runs/49016611746) skipped the trigger and both verification steps. The production mechanism and the Coolify and Lovable branch filters remain unconfirmed.
+
+[PR #418](https://github.com/takatakca/ahmverdunca/pull/418) brings the branch through #419 without rewriting its history. It keeps the language preference change, sends relative redirects and subscribes the schedule page to the existing Montréal date hook. The hook refreshes on focus and once a minute. See the PR conversation for the tested head, the CI result and the publication checklist. Review does not authorize release.
+
+- Run `bun run test:schedule-normalizer` for the calendar boundaries. Run `bun test scripts/weekly-preview-render.test.tsx` separately because its module mocks are local to its test process.
+- After a local build, serve the output on loopback with `HOST=127.0.0.1 PORT=8080 node .output/server/index.mjs`. Run `python3 scripts/verify-legacy-redirects.py` and `python3 scripts/visual-smoke-week-rollover.py` in a second shell with Playwright and Chromium installed. The latter uses simulated dates for the December 2026 schedule fixture.
+- After a separately authorized publication, use `python3 scripts/verify-legacy-redirects.py --live-sha "$EXPECTED_MAIN_SHA"` with the actual 40-character post-integration SHA of main. Require matching health before and after all 22 GET and 22 HEAD cases. Confirm deployed browser behavior, core routes and noindex separately. Never use a PR head or synthetic integration SHA as public release evidence.
+- Leave authenticated Family, provider, association, and indexing approvals separate. Preserve access boundaries and avoid any duplicate trigger or direct site replacement.
+
+## 2026-12-11 — verified public release after PR #417
+
+- Current `main` merge SHA: `fcda415b6fcd629995a5ab1a2852886498b9dd15`; main CI run [48661666923](https://github.com/takatakca/ahmverdunca/actions/runs/48661666923) succeeded.
+- Public `GET https://ahmverdun.ca/healthz` returned HTTP-success content `{"ok":true,"service":"ahmverdun-web","release":"fcda415b6fcd629995a5ab1a2852886498b9dd15"}`. Exact public runtime SHA matches main.
+- Public route extraction succeeded for `/`, `/horaires`, `/equipes`, `/nouvelles`, `/equipes/feminin`, `/equipes/louves-m12b`, `/robots.txt`, `/sitemap.xml`, `/recherche`; sitemap lists 115 URLs. The inspected page metadata retained `noindex, nofollow`; `/recherche` is `noindex, follow`. `/horaires` surfaced 9 PDF links and current official week 14 (7–13 Dec 2026), published 9 Dec. `/nouvelles` showed 61 items. Louves M12B currently reports no upcoming activities published; do not invent them.
+- Coolify workflow [48661887723](https://github.com/takatakca/ahmverdunca/actions/runs/48661887723) has overall success, but `Trigger Coolify deployment`, `Verify live release on /healthz`, and `Verify core public routes and indexing policy` were skipped. Public SHA is independently verified; automated Coolify trigger/verification remains uncertified. MochaHost automatic deployment run [48661887870](https://github.com/takatakca/ahmverdunca/actions/runs/48661887870) skipped.
+- This is public HTTP extraction, not interactive browser, mobile visual, authenticated-user, payment, or provider acceptance testing. External gates remain: TAKATAK Auth/Parent Premium and protected backend reconciliation; Twilio/carrier/SMS/Voice; authorized team games/feed and Meta OAuth/moderation; youth media consent; association legal/privacy/indexing approval; real ad inventory/payments; continuous official schedule feed. Do not enable indexing or activate providers without owner/association approvals.
+- Next executable step: obtain operator-authorized Coolify/GitHub production-secret configuration and `Include Source Commit in Build`, then rerun the Coolify deployment workflow and require its trigger + exact-SHA + route checks to execute. In parallel, conduct real browser FR/EN responsive QA and authenticated flows using authorized test accounts. Preserve noindex.
+- No merge, purchase, email, reset, sign-out, secret exposure, or provider activation performed.
+
+# AHM Verdun — active agent handoff
+
 # AHM Verdun — active agent handoff
 
 ## 2026-12-14 — successor: release identity and live verification (NO-GO)
