@@ -1,3 +1,5 @@
+- 2026-12-19 | Taktak Codex écran 12 | fix/release-identity-coolify-health-20261214 → PR #420 | draft | CI 50570580751 sur 832d19d4 arrêtée par l’audit de Vite. Version 8.1.7 et Rolldown 1.1.7 alignés dans le manifeste et le verrou. Seuil d’audit inchangé. | Confirmer installation figée, audit, tests et compilation avant revue.
+
 - 2026-12-19 | Taktak Codex écran 12 | fix/release-identity-coolify-health-20261214 → PR #420 | draft | Conflits de relève et imports résolus avec main 9c0b1df0. Les 20 cas de version, 88 redirections et une route inconnue passent localement. | Vérifier la CI de la branche et attendre la revue avant publication.
 
 - 2026-12-14 | ChatGPT | fix/release-identity-coolify-health-20261214 → PR #420 | DRAFT; code CI #49298881464 PASS; docs CI #49299537119 PASS 41/41 | Full-SHA identity and strict Coolify /healthz checks; main Coolify run #49016611746 skipped deploy/health/routes; Lovable project unpublished; .ca probes DNS-blocked | Owner-only redacted Coolify/Lovable configuration and authorized public verification required; no merge/deploy
