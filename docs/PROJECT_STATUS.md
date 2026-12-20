@@ -1,5 +1,13 @@
 # AHM Verdun — PROJECT STATUS
 
+## 2026-12-14 — release identity and Coolify health hardening (NO-GO LIVE)
+
+Draft [PR #420](https://github.com/takatakca/ahmverdunca/pull/420) adds strict full-SHA release identity and exact Coolify `/healthz` verification. Code head CI #49298881464 passed 40/40; the documentation head CI #49299537119 passed 41/41. Typecheck, tests, lint, production build and release artifact passed. ESLint: 17 warnings/0 errors. Bun high-threshold audit: no findings at threshold (2 below); production npm audit: 0 vulnerabilities.
+
+Main SHA `537a2ad544e04a522841eaf84b68d7d12d7fe7b1` has green CI #49016531529, but Coolify workflow #49016611746 skipped deployment and live checks because the deploy webhook/API token are not both configured. Read-only Lovable check shows the project is unpublished (`is_published=false`), workspace-edit visibility and stale commit `b9365d64ad5d37f7e9fcb92799104f1de7967bcc`; only preview/editor URLs exist.
+
+Five direct .ca/Voice probes failed at DNS before HTTP; public origin status and current runtime SHA remain unknown. This is not proof of an outage. The separate association .com index and week 15 PDF confirm 14–20 Dec 2026, revised/published 6 Dec, not the .ca rendering. Keep noindex and provider/association approvals gated. No merge/deployment. See [live recheck](LIVE-RECHECK-2026-12-14.md).
+
 ## 2026-12-10
 
 The production domain reported the full SHA of main after PR #416. The core routes and noindex policy passed direct checks. The [HTTP verification record](DEPLOYMENT.md#public-release-observed-on-2026-12-10) lists the observations. The public phone endpoint reported disabled. The outstanding provider and association acceptance items are recorded in the [current handoff](AGENT_HANDOFF.md).

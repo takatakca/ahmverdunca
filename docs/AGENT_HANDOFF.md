@@ -1,3 +1,7 @@
+## 2026-12-19 — PR #420 · intégration pour revue
+
+Branche de départ f4a5cb00d948f5fa8ddef72d1ff0c2f6694a2119, main 9c0b1df0cc9c52860b9b054f0bfb7ca7d82d9d0e. Le serveur garde le choix de langue de main et la validation du SHA de la branche. Les deux journaux sont conservés. Les tests locaux des deux fonctions passent sur 109 cas. La CI de la tête résultante reste à vérifier. Aucun déploiement, aucune modification d’accès ni activation de service. La version en ligne n’est pas certifiée ici. Prochaine étape — relire les contrôles de la PR et obtenir la décision de publication.
+
 ## 2026-12-12 — PR-only production-build regression check
 
 Commit `4d088471015f1d6ec455d1a88a582fd6cc9a8798` passed [CI #1315](https://github.com/takatakca/ahmverdunca/actions/runs/49059789847/job/150908389148) before the browser step was added. The new PR step uses the built application on 127.0.0.1, the same pinned Playwright version as the schedule QA, and no live target. Check its own run in the PR conversation. The local redirect script now tests the 22 paths with and without explicit FR/EN, for GET and HEAD. Its later authorized public mode retains its existing request count. Main and publication status remain separate.
@@ -32,6 +36,21 @@ The last independent public observation at 21:05 EST was #419 on main at `537a2a
 - No merge, purchase, email, reset, sign-out, secret exposure, or provider activation performed.
 
 # AHM Verdun — active agent handoff
+
+# AHM Verdun — active agent handoff
+
+## 2026-12-14 — successor: release identity and live verification (NO-GO)
+
+- This session deliberately did not modify Havana: Havana PR #55 and the Promo Havana Phase-2 Drive checkpoint both changed while taking over, indicating concurrent work. The independent project selected and recorded here is `takatakca/ahmverdunca`.
+- Main observed: `537a2ad544e04a522841eaf84b68d7d12d7fe7b1`. Main CI [#49016531529](https://github.com/takatakca/ahmverdunca/actions/runs/49016531529) passed. Existing PR #418 remains open/unmerged at `f71f5421c2631ebeb64a0c858a67fac07729f572`; recorded CI #1317 passed 43/43 steps. No changes to #418.
+- Main Coolify workflow [#49016611746](https://github.com/takatakca/ahmverdunca/actions/runs/49016611746) completed overall success but skipped Trigger Coolify deployment, Verify live release and Verify core routes. Its log says `COOLIFY_DEPLOY_WEBHOOK` and `COOLIFY_API_TOKEN` are not both set. This is not a deployment or live proof.
+- Read-only Lovable project check: Verdun Hockey Hub project `636d3640-c370-4c79-9fbc-4ecdc3f91e64` is `is_published=false`, visibility `workspace_edit`, latest Lovable commit `b9365d64ad5d37f7e9fcb92799104f1de7967bcc`, last edited 2026-09-19. Only an editor/preview URL is present; no published URL. It is not a current production release.
+- New branch `fix/release-identity-coolify-health-20261214`; draft [PR #420](https://github.com/takatakca/ahmverdunca/pull/420). Code head `f2e3e63867f74e900356c8cc7d5b678434dcc38c) passed exact-head [CI #49298881464](https://github.com/takatakca/ahmverdunca/actions/runs/49298881464), 40/40 steps. Documentation head `30e562bc50e191c59afbd992babfaf2596059c3b` passed [CI #49299537119](https://github.com/takatakca/ahmverdunca/actions/runs/49299537119), 41/41 steps. First CI #49298326820 failed only because an existing deployment-concurrency validator asserted the removed legacy grep; the assertion was updated to enforce the strict JSON/full-SHA contract, then CI passed.
+- PR #420 hardens full 40-hex build/runtime SHA identity and Coolify `/healthz` validation (HTTPS, successful curl, HTTP 200, bounded single JSON object, `ok=true`, exact service and exact SHA). Local isolated checks 20/20 identity, 10/10 response parser, shell syntax PASS. Full Bun CI, typecheck, app tests, lint, build and release artifact passed. ESLint retained 17 warnings/0 errors; Bun high-threshold audit had no findings at threshold (2 below); npm production audit 0 vulnerabilities.
+- Five direct .ca/Voice probes repeated after CI failed before HTTP with DNS errors (curl exit 6, HTTP 000). No current public HTTP status or runtime SHA obtained. This is not proof of origin outage. The separate official .com week 15 index/PDF confirms 14–20 Dec 2026 and publication/revision 6 Dec, but not .ca rendering.
+- Next: obtain redacted read-only Coolify/Lovable repo/branch/domain/filter/source-commit settings from the owner; repeat direct HTTPS checks from an authorized environment with working DNS; verify exact current main SHA before/after routes, bulletin, FR/EN, robots/sitemap and noindex. Keep public indexing and provider/association gates closed.
+- PR #420 remains DRAFT. No merge, deployment, workflow dispatch, secret access, DNS change, email/external send, purchase, reset, logout, account change or provider activation.
+- Detailed evidence: [docs/LIVE-RECHECK-2026-12-14.md](LIVE-RECHECK-2026-12-14.md).
 
 ## 2026-12-12 — weekly schedule follow-up
 
