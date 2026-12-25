@@ -1,3 +1,5 @@
+- 2026-12-25 | Claude KLEAN (Queue C) | klean/axios-advisory-20261225 → PR | active | Correctif audit axios (site + Voice, verrous seulement) puis mise en production de main et preuve /healthz. | Déployer via Coolify et vérifier la SHA exacte
+
 - 2026-12-19 | Taktak Codex écran 12 | fix/release-identity-coolify-health-20261214 → PR #420 | draft | CI 50570580751 sur 832d19d4 arrêtée par l’audit de Vite. Version 8.1.7 et Rolldown 1.1.7 alignés dans le manifeste et le verrou. Seuil d’audit inchangé. | Confirmer installation figée, audit, tests et compilation avant revue.
 
 - 2026-12-19 | Taktak Codex écran 12 | fix/release-identity-coolify-health-20261214 → PR #420 | draft | Conflits de relève et imports résolus avec main 9c0b1df0. Les 20 cas de version, 88 redirections et une route inconnue passent localement. | Vérifier la CI de la branche et attendre la revue avant publication.
