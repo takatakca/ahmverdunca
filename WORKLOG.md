@@ -1,3 +1,5 @@
+- 2026-12-31 | Codex 57244799 | codex/ahmv-423-bilingual-schedule-57244799 → draft | code complete, validation pending | #423 bilingual schedule search at 1a90e42 | Taktak checks the draft, owner controls release.
+
 - 2026-12-31 | KLEAN (Claude) | claude/ahmv-deps-20261231 → PR | PR ouverte, non fusionnée | ws 8.23.4 et js-yaml 4.3.3 (verrous seulement) ; 443 + 5 tests réussis | Fusion seulement avec accord explicite (main déploie).
 
 - 2026-12-25 | Claude KLEAN (Queue C) | klean/axios-advisory-20261225 → PR | active | Correctif audit axios (site + Voice, verrous seulement) puis mise en production de main et preuve /healthz. | Déployer via Coolify et vérifier la SHA exacte

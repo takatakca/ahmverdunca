@@ -1,3 +1,9 @@
+## 2026-12-31 — #423, recherche dans l’horaire
+
+La branche `codex/ahmv-423-bilingual-schedule-57244799` part de `91df5cfb97e9f445053a89c254195be90f296e94`. Le code `1a90e42` associe les catégories U et M et filtre les annulations par statut. Les dates, les équipes, les documents et les règles d’archivage restent inchangés.
+
+Le [contrôle CI de la base](https://github.com/takatakca/ahmverdunca/actions/runs/52929289432) a réussi. Il ne couvre pas le brouillon. Taktak reprend avec `bun run test:schedule-normalizer` sous Bun 1.4.2, puis la vérification de la recherche sur mobile, en français et en anglais. Aucun test exécuté ici. Le compte rendu de coordination du 31 décembre à 5 h 40 HNE indiquait `91df5cf` en production. Cette session n’a pas vérifié la version servie. Garder #421 et la décision de livraison au responsable de publication. — Signé Codex 57244799.
+
 ## 2026-12-19 — PR #420 · intégration pour revue
 
 Branche de départ f4a5cb00d948f5fa8ddef72d1ff0c2f6694a2119, main 9c0b1df0cc9c52860b9b054f0bfb7ca7d82d9d0e. Le serveur garde le choix de langue de main et la validation du SHA de la branche. Les deux journaux sont conservés. Les tests locaux des deux fonctions passent sur 109 cas. La CI de la tête résultante reste à vérifier. Aucun déploiement, aucune modification d’accès ni activation de service. La version en ligne n’est pas certifiée ici. Prochaine étape — relire les contrôles de la PR et obtenir la décision de publication.
