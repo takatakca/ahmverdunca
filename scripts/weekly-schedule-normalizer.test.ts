@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizeExtractedScheduleRows } from "../src/lib/weekly-schedule-normalizer.ts";
+import { filterOfficialWeekActivities } from "../src/lib/official-week-search.ts";
 import { louvesSidesInLabel, officialWeekActivityConcernsLouves, officialWeekActivityMatchesPublicTeam } from "../src/lib/official-schedule-team.ts";
 import { PUBLIC_TEAM_DIRECTORY } from "../src/data/team-directory.ts";
 import { OFFICIAL_WEEK_ACTIVITIES, type OfficialWeekActivity } from "../src/data/official-week.ts";
@@ -12,6 +13,59 @@ const context = {
   sourceUrl: "https://ahmverdun.com/storage/week5.pdf",
   method: "visual-transcription" as const,
 };
+
+const practice: OfficialWeekActivity = {
+  id: "practice",
+  date: "2026-11-22",
+  start: "16:00",
+  end: "17:00",
+  venue: "Aréna Denis Savard",
+  group: "M11 Coyotes",
+  activity: "Pratique",
+  status: "scheduled",
+};
+
+test("English division searches find French labels and keep team phrases together", () => {
+  const shared = { ...practice, id: "shared", group: "M15 Bulldogs et M13 Coyotes" };
+  const rows = [practice, shared];
+  for (const query of ["U11", "U-11", "u 11   COYOTES", "M11 Coyotes"]) {
+    assert.deepEqual(filterOfficialWeekActivities(rows, query), [practice]);
+  }
+  assert.deepEqual(filterOfficialWeekActivities(rows, "U13 Coyotes"), [shared]);
+  assert.deepEqual(filterOfficialWeekActivities(rows, "U15 Coyotes"), []);
+  assert.deepEqual(filterOfficialWeekActivities(rows, "U1"), []);
+});
+
+test("cancellation words use the actual status and combine with a division or venue", () => {
+  const cancelled: OfficialWeekActivity = {
+    ...practice, id: "cancelled", group: "U11 Coyotes", status: "cancelled",
+  };
+  const rows = [practice, cancelled];
+  for (const query of ["Annulée", "annule", "cancelled", "canceled", "M11 annulée", "cancelled Denis Savard"]) {
+    assert.deepEqual(filterOfficialWeekActivities(rows, query), [cancelled]);
+  }
+  assert.deepEqual(filterOfficialWeekActivities(rows, "U13 cancelled"), []);
+  assert.deepEqual(filterOfficialWeekActivities(rows, "M11"), rows);
+});
+
+test("schedule search preserves accent, date, time and empty-query behavior", () => {
+  const rows = [practice];
+  for (const query of ["arena denis savard", "Pratique", "2026-11-22", "16:00", "17:00", " "]) {
+    assert.deepEqual(filterOfficialWeekActivities(rows, query), rows);
+  }
+});
+
+test("compact U12 searches separate Louves sides and include shared practices", () => {
+  const activities = [
+    "M12 Louves A", "M12 B Louves", "M12 Louves A et B", "M12 Louves",
+    "M12 Louves B et M13 Coyotes", "M12 Bulldogs", "M12A Louves",
+  ].map((group, index) => ({ ...practice, group, id: String(index) }));
+  const ids = (query: string) => filterOfficialWeekActivities(activities, query).map((row) => row.id);
+  assert.deepEqual(ids("U12A"), ["0", "2", "3", "6"]);
+  for (const query of ["U12B", "m12-b", "U12 Louves B", "M12 B Louves"]) {
+    assert.deepEqual(ids(query), ["1", "2", "3", "4"]);
+  }
+});
 
 test("visual PDF rows normalize without inventing hockey facts", () => {
   const result = normalizeExtractedScheduleRows([
