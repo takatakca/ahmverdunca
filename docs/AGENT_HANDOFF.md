@@ -1,5 +1,7 @@
 ## 2026-12-31 — #423, recherche dans l’horaire
 
+Suite dans le [brouillon #425](https://github.com/takatakca/ahmverdunca/pull/425), code `6cb7fcc`. La recherche U12A ou U12B reprend la règle des Louves. Vérifier que la séance commune ressort pour les deux équipes et que les séances exclusives restent distinctes. Quatre cas de régression à exécuter au total. — Signé Codex 57244799.
+
 La branche `codex/ahmv-423-bilingual-schedule-57244799` part de `91df5cfb97e9f445053a89c254195be90f296e94`. Le code `1a90e42` associe les catégories U et M et filtre les annulations par statut. Les dates, les équipes, les documents et les règles d’archivage restent inchangés.
 
 Le [contrôle CI de la base](https://github.com/takatakca/ahmverdunca/actions/runs/52929289432) a réussi. Il ne couvre pas le brouillon. Taktak reprend avec `bun run test:schedule-normalizer` sous Bun 1.4.2, puis la vérification de la recherche sur mobile, en français et en anglais. Aucun test exécuté ici. Le compte rendu de coordination du 31 décembre à 5 h 40 HNE indiquait `91df5cf` en production. Cette session n’a pas vérifié la version servie. Garder #421 et la décision de livraison au responsable de publication. — Signé Codex 57244799.

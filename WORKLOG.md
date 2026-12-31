@@ -1,3 +1,5 @@
+- 2026-12-31 | Codex 57244799 | codex/ahmv-423-bilingual-schedule-57244799 → draft #425 | code complete, validation pending | #423 U12A and U12B search at 6cb7fcc | Taktak validation and owner release decision.
+
 - 2026-12-31 | Codex 57244799 | codex/ahmv-423-bilingual-schedule-57244799 → draft | code complete, validation pending | #423 bilingual schedule search at 1a90e42 | Taktak checks the draft, owner controls release.
 
 - 2026-12-31 | KLEAN (Claude) | claude/ahmv-deps-20261231 → PR | PR ouverte, non fusionnée | ws 8.23.4 et js-yaml 4.3.3 (verrous seulement) ; 443 + 5 tests réussis | Fusion seulement avec accord explicite (main déploie).
