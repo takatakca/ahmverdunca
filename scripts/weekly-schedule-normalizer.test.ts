@@ -55,6 +55,18 @@ test("schedule search preserves accent, date, time and empty-query behavior", ()
   }
 });
 
+test("compact U12 searches separate Louves sides and include shared practices", () => {
+  const activities = [
+    "M12 Louves A", "M12 B Louves", "M12 Louves A et B", "M12 Louves",
+    "M12 Louves B et M13 Coyotes", "M12 Bulldogs", "M12A Louves",
+  ].map((group, index) => ({ ...practice, group, id: String(index) }));
+  const ids = (query: string) => filterOfficialWeekActivities(activities, query).map((row) => row.id);
+  assert.deepEqual(ids("U12A"), ["0", "2", "3", "6"]);
+  for (const query of ["U12B", "m12-b", "U12 Louves B", "M12 B Louves"]) {
+    assert.deepEqual(ids(query), ["1", "2", "3", "4"]);
+  }
+});
+
 test("visual PDF rows normalize without inventing hockey facts", () => {
   const result = normalizeExtractedScheduleRows([
     {
